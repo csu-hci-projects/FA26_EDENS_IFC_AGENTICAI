@@ -3,8 +3,11 @@
 | --- | --- |  
 | Link To Paper Done in Overleaf| [RE_Overleaf.pdf](https://github.com/BusterShrugz/IFC_AGENTIC_VULNERABILITY_ANALYSIS/blob/main/docs/Overleaf/CHI2026_ReeseE.pdf) |
 | Link To Overleaf Project | [Overleaf Project](https://www.overleaf.com/project/6abdee9ebad58b38dfeb47ab)  |
-| Link To YouTube, Checkpoint 2 |  [Checkpoint 2]() |
-| Link To YouTube, Prototype in action | [Prototype]() |
+| Link To YouTube, Checkpoint 2 |  [Checkpoint 2](https://youtu.be/XfQI-Bu4LcU) |
+| Link To YouTube, Prototype in action | [Prototype](https://youtu.be/mKNGhAazgbA) |
+| Link To YouTube, Checkpoint 4 | [Checkpoint 4](https://youtu.be/2EKUluG8vfE) |
+| Link To YouTube, Checkpoint 5 | [Checkpoint 5](https://youtu.be/EOWyB7vOhVw) |
+| Link To YouTube, Final Checkpoint (8)| [Final Checkpoint 8](https://youtu.be/7iuyYAx8AeE) |
 
 ---
 
