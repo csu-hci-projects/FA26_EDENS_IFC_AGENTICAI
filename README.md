@@ -1,5 +1,3 @@
-# FA26_EDENS_IFC_AGENTICAI
-
 ### Checkpoints and Overleaf Links
 | Topic | Link |
 | --- | --- |  
@@ -151,9 +149,9 @@ Recruitment targets 24 participants: 12 in T1 (CVE-text-only analysis) and 12
 in T2 (prepared agent assisted documentation). Each condition has four versions, with
 three completed participants per version. Participants are undergraduate,
 graduate, or PhD students who are
-currently enrolled at CSU or have taken courses there. Intended participants
-have completed at least one security-focused programming course and have
-introductory familiarity with software and security concepts. The study focuses
+at least 18 years old and currently enrolled at CSU. Intended participants
+have completed or are currently enrolled in at least one security-focused
+programming course. The study focuses
 on technically literate, non-expert developers. The interface records programming
 experience and prior security coursework.
 
@@ -197,11 +195,14 @@ reference responses; classifications and supporting evidence remain unchanged.
 See the [protocol's CVE assignment table](docs/six-case-study.md#cve-assignment-table)
 for the mapping of A–L to the selected CVEs.
 
-The system randomly assigns a version among the least-used versions within the
-selected condition and design release. Assignment balancing counts all session
-starts, so completed-session balance must also be checked during recruitment.
+The system first assigns new participants to T2 until its included active and
+completed count catches up with T1. It then resumes random assignment among
+available conditions and remembers that the one-time catch-up is finished across
+restarts, separately for each release and deployment. Versions are chosen randomly
+among the least-filled available versions. Active sessions reserve a spot until completion,
+withdrawal, or 90 minutes without recorded activity.
 The shared pool, version, presentation order, recommendations, and materials are saved
-with each session and remain fixed on refresh or resume.
+with each session.
 
 ### Participant allocation
 
@@ -211,24 +212,28 @@ with each session and remain fixed on refresh or resume.
 | T2 — Agent assisted documentation trail | 3 | 3 | 3 | 3 | 12 |
 | Total | 6 | 6 | 6 | 6 | 24 |
 
-These are completed-participant targets. The app balances version assignments
-by session starts; the researcher monitors completions using the protected
-recruitment view. It does not enforce recruitment quotas or replace withdrawals
-automatically. Each participant completes only one condition and one version.
+These are completed-participant targets for the current design release and
+deployment. The app pauses starts when every spot is reserved or completed.
+Withdrawals and timeouts reopen spots for new starts. The protected recruitment
+view shows progress. Each participant completes one condition and one version.
 
 ### Procedure
 
-1. The researcher provides the consent procedure. The interface additionally
-   collects a voluntary-participation acknowledgment, participant code,
-   programming background, prior security coursework, and condition selection.
+1. Use the [current consent form](docs/consent/CS567-Class-Consent_RE.docx)
+   and [consent procedure](docs/signed-consent.md). Previously completed
+   consent forms remain valid; no repeat consent is needed for this wording
+   update. The interface additionally
+   collects a voluntary-participation acknowledgment, programming background,
+   and prior security coursework. The app assigns a unique participant code and
+   an available study condition at the start of each session.
 2. Participants complete one standardized fictional practice case in their
-   selected interface. Practice responses are excluded from study outcomes.
+   assigned interface. Practice responses are excluded from study outcomes.
 3. Participants complete six vulnerability-response cases. For each case, they
    decide whether the developer should **update / remediate**, **ignore**, or
    **investigate further**. T2 participants may inspect the trail before deciding.
 4. After each decision, participants review the original case and their locked
-   response, then report confidence (1–7), their main reason, the information
-   they used, and the recommendation's influence on their decision (1–7).
+   response, then report confidence (1–5), their main reason, the information
+   they used, and the recommendation's influence on their decision (1–5).
    T2 trails remain available during this review. Correctness feedback is
    withheld throughout the trials.
 5. After all six cases, participants complete an adapted six-dimension NASA-TLX
@@ -287,11 +292,11 @@ Within T2, exploratory analysis examines how trail inspection relates to error
 rejection, confidence, completion time, and workload. Inspection is voluntary,
 so these relationships do not establish that inspection causes better decisions.
 
-Participants self-select their condition, so participant differences can explain
-observed condition differences. Sharing CVEs and version assignments across
-conditions reduces systematic case differences, but uneven version completion
-can still produce case imbalance. Recruitment should monitor completed sessions
-across all eight condition/version combinations. With a target sample of 24 participants (12 per condition), findings
+After a one-time T2 catch-up phase, participants are randomly assigned while
+both conditions have space. Account for this allocation change in analysis. Sharing
+CVEs and version assignments across conditions reduces systematic case
+differences, but uneven completion can still produce case imbalance. With a
+target sample of 24 participants (12 per condition), findings
 will be interpreted as exploratory. The six responses from one participant are
 repeated observations, not six independent participants; V1–V4 balance
 recommendation correctness and are not separate study arms.
@@ -366,7 +371,7 @@ The presence of the Apache 2.0 software license in this repository should not be
 **Research datasets and third-party materials may be subject to separate terms.**
 
 
-Local prototype for studying vulnerability-response decisions using twelve selected CVEs and existing verified IFC coding. Participants select T1 (text) or T2 (trail), complete one fictional practice task, then six CVE trials in that condition. Both conditions share the same twelve-CVE pool and four version assignments, with three participants per version per condition (24 total). Three of each participant’s six recommendations contain seeded errors.
+Local prototype for studying vulnerability-response decisions using twelve selected CVEs and existing verified IFC coding. Participants are assigned T1 (text) or T2 (trail), complete one fictional practice task, then six CVE trials in that condition. Both conditions share the same twelve-CVE pool and four version assignments, with three participants per version per condition (24 total). Three of each participant’s six recommendations contain seeded errors.
 
 ## Run
 
@@ -419,6 +424,8 @@ The synthetic fixtures in `data/study/` are still required for practice, demo mo
 python3 -m unittest discover -s backend/tests -v
 ```
 
+Private-set tests run when your selected materials are available. No external service is needed.
+
 ## Documentation and maintenance
 
 - [Selected scenarios, PyCharm configuration, and exports](docs/selected-scenarios.md)
@@ -427,5 +434,7 @@ python3 -m unittest discover -s backend/tests -v
 - [Paper and Overleaf notes](docs/Overleaf/)
 - [Research references](docs/papers_and_references.md)
 - [Historical plans and earlier implementation notes](docs/archive/)
+
+The CVEs and verified labels are real; deployment contexts and trails are authored prototype materials, not live agent executions. Scored exports require your local researcher key. Private data and results are Git-ignored; keep them out of commits. The local Python environment and PyCharm settings are preserved and ignored.
 
 Software is licensed under [Apache 2.0](LICENSE). Research datasets, annotations, and third-party materials may have separate terms.
