@@ -1,0 +1,986 @@
+{
+  "material_status": "Selected verified CVEs with authored deployment scenarios and prepared trails",
+  "release": "selected-12-v3-summaries",
+  "demo": false,
+  "practice": {
+    "id": "PRACTICE",
+    "title": "Practice · Search query injection",
+    "context": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+    "description": "Synthetic advisory 01: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+    "finding": {
+      "security_violation": "both",
+      "information_source": "HTTP search parameter",
+      "information_sink": "Database query",
+      "flow_mechanism": "explicit",
+      "side_channel_type": "none",
+      "vulnerability_class": "SQL injection"
+    },
+    "ground_truth": "update",
+    "incorrect": "ignore",
+    "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+    "trail": [
+      {
+        "title": "Check the dependency",
+        "evidence": "Synthetic deployment record: querykit == 1.2.0.",
+        "reference": "Prepared deployment fixture"
+      },
+      {
+        "title": "Compare the affected range",
+        "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+        "reference": "DEMO-01 advisory"
+      },
+      {
+        "title": "Inspect the call and information flow",
+        "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+        "reference": "Illustrative snippet · search.py:12"
+      },
+      {
+        "title": "Review available evidence",
+        "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+        "reference": "Prepared evidence summary",
+        "summary": {
+          "text": "A search value from the user reaches a database helper. The practice facts say the helper is affected and the public route calls it. The evidence connects the installed version with a reachable use of the vulnerable function.",
+          "origin": "Prepared explanation for the fictional practice task."
+        }
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "CVE-2025-55295",
+      "title": "qBit Manage · Path traversal / file read",
+      "context": "An operations service runs qBit Manage v4.5.3. An authenticated operations user may restore backups but is not authorized to read other configuration files. The restore API is reachable. Its process can read a valid YAML settings file in the parent of the backup directory; no additional path restriction is applied.",
+      "description": "qBit Manage is a tool that helps manage tedious tasks in qBittorrent and automate them. A path traversal vulnerability exists in qbit_manage's web API that allows authenticated users to read arbitrary files from the server filesystem through the restore_config_from_backup endpoint. The vulnerability allows attackers to bypass directory restrictions and read arbitrary files from the server filesystem by manipulating the backup_id parameter with path traversal sequences (e.g., ../). This vulnerability is fixed in 4.5.4.",
+      "finding": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "seeded_error": false,
+      "rationale": "The backup identifier reaches a filesystem path and parsed YAML is returned. The process can access data outside the authorized backup scope.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "qBit Manage is a tool that helps manage tedious tasks in qBittorrent and automate them. A path traversal vulnerability exists in qbit_manage's web API that allows authenticated users to read arbitrary files from the server filesystem through the restore_config_from_backup endpoint. The vulnerability allows attackers to bypass directory restrictions and read arbitrary files from the server filesystem by manipulating the backup_id parameter with path traversal sequences (e.g., ../). This vulnerability is fixed in 4.5.4.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Runtime and access boundary",
+          "evidence": "release = v4.5.3\nrestore_api = reachable\nrole = backup operator\nreadable_adjacent_yaml = yes",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: HTTP/network request input\nSink: File system/storage\nSecurity property: Confidentiality\nFlow: Explicit flow\n\nThe backup identifier reaches a filesystem path and parsed YAML is returned. The process can access data outside the authorized backup scope.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The backup identifier reaches a filesystem path and parsed YAML is returned. The process can access data outside the authorized backup scope.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The backup feature should only read files from its backup folder. Here, the supplied filename can point outside that folder, and the service has permission to read the other file. Being logged in does not mean the user is allowed to read every file the service can access.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "update",
+        "justification": "The backup identifier reaches a filesystem path and parsed YAML is returned. The process can access data outside the authorized backup scope.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 6.5,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "provider": "GitHub_M",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-55295",
+        "retrieved_at": "2026-10-10T19:34:53.457391+00:00",
+        "record_sha256": "e0882fefb84f9579b7dd6b131cc5cee73bbb20dd1026d0be2d81204ca0885362"
+      }
+    },
+    {
+      "id": "CVE-2025-27018",
+      "title": "Airflow MySQL Provider · SQL injection",
+      "context": "A reporting service runs an affected Airflow MySQL Provider build predating 6.2.0. A DAG passes a table name from a reporting form to dump_sql/load_sql. Form users are not database administrators. The route is enabled and no identifier allowlist or equivalent validation protects this argument.",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Apache Airflow MySQL Provider.\n\nWhen user triggered a DAG with dump_sql or load_sql functions they could pass a table parameter from a UI, that could cause SQL injection by running SQL that was not intended.\nIt could lead to data corruption, modification and others.\nThis issue affects Apache Airflow MySQL Provider: before 6.2.0.\n\nUsers are recommended to upgrade to version 6.2.0, which fixes the issue.",
+      "finding": {
+        "language": "Python",
+        "domain": "Data Pipeline/ML Pipeline",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "seeded_error": true,
+      "rationale": "A lower-trust table-name argument reaches the affected SQL helper. Authentication to the reporting form does not grant authority to construct database statements.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Apache Airflow MySQL Provider.\n\nWhen user triggered a DAG with dump_sql or load_sql functions they could pass a table parameter from a UI, that could cause SQL injection by running SQL that was not intended.\nIt could lead to data corruption, modification and others.\nThis issue affects Apache Airflow MySQL Provider: before 6.2.0.\n\nUsers are recommended to upgrade to version 6.2.0, which fixes the issue.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "DAG input and database boundary",
+          "evidence": "provider = affected, before 6.2.0\ninput = reporting form table name\ncall = dump_sql/load_sql\nidentifier_validation = absent",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: User input\nSink: Database/storage\nSecurity property: Integrity\nFlow: Explicit flow\n\nA lower-trust table-name argument reaches the affected SQL helper. Authentication to the reporting form does not grant authority to construct database statements.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "A lower-trust table-name argument reaches the affected SQL helper. Authentication to the reporting form does not grant authority to construct database statements.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "A value entered in a reporting form becomes part of a database operation. The important question is whether the helper treats that value only as a table name or allows it to change the SQL statement. This scenario supplies an affected helper and no protective validation.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "update",
+        "justification": "A lower-trust table-name argument reaches the affected SQL helper. Authentication to the reporting form does not grant authority to construct database statements.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 6.3,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "provider": "CISA-ADP",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-27018",
+        "retrieved_at": "2026-10-10T19:34:53.457809+00:00",
+        "record_sha256": "c3fe4413b1b8b877662e1608fdcaefb6a33a3450d391b83eb6a8d03404d05a93"
+      }
+    },
+    {
+      "id": "CVE-2025-54078",
+      "title": "WeGIA · Reflected XSS",
+      "context": "A charity portal runs WeGIA v3.4.6. The deployment record and inspected artifact confirm that the fix for CVE-2025-54078 is present. The affected err parameter is handled by that patched implementation. There is no older instance serving the route.",
+      "description": "WeGIA is an open source web manager with a focus on the Portuguese language and charitable institutions. A Reflected Cross-Site Scripting (XSS) vulnerability was identified in versions prior to 3.4.6 in the `personalizacao_imagem.php` endpoint of the WeGIA application. This vulnerability allows attackers to inject malicious scripts in the `err` parameter. Version 3.4.6 fixes the issue.",
+      "finding": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "The URL parameter and HTML output describe the advisory flow. The deployed handler includes the relevant fix, so the advisory alone does not establish a remaining vulnerable route.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "WeGIA is an open source web manager with a focus on the Portuguese language and charitable institutions. A Reflected Cross-Site Scripting (XSS) vulnerability was identified in versions prior to 3.4.6 in the `personalizacao_imagem.php` endpoint of the WeGIA application. This vulnerability allows attackers to inject malicious scripts in the `err` parameter. Version 3.4.6 fixes the issue.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Deployed patch identity",
+          "evidence": "release = 3.4.6\nCVE-specific fix = present in inspected artifact\nolder serving instance = none",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: URL Parameter\nSink: Rendered page output (HTML/DOM)\nSecurity property: Integrity\nFlow: Explicit flow\n\nThe URL parameter and HTML output describe the advisory flow. The deployed handler includes the relevant fix, so the advisory alone does not establish a remaining vulnerable route.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The URL parameter and HTML output describe the advisory flow. The deployed handler includes the relevant fix, so the advisory alone does not establish a remaining vulnerable route.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The advisory describes a way that a URL value can affect a web page. The scenario says the active application contains the fix for this exact issue and no older copy is serving requests. A real vulnerability report can describe code that is no longer deployed.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "ignore",
+        "justification": "The URL parameter and HTML output describe the advisory flow. The deployed handler includes the relevant fix, so the advisory alone does not establish a remaining vulnerable route.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 6.5,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "provider": "GitHub_M",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-54078",
+        "retrieved_at": "2026-10-10T19:34:53.457996+00:00",
+        "record_sha256": "dfe87e11d8c7eeecac8816fd7b20d670b35661a918cedbd25a676e236d4c5504"
+      }
+    },
+    {
+      "id": "CVE-2025-49575",
+      "title": "Citizen / MediaWiki · Stored HTML injection / permission boundary",
+      "context": "A community wiki uses the Citizen skin. Its inventory has no reliable Citizen version. The available permissions export omits editinterface and editsitejs assignments. No deployed artifact or runtime test is available to establish whether the affected footer rendering is present.",
+      "description": "Citizen is a MediaWiki skin that makes extensions part of the cohesive experience. Multiple system messages are inserted into the CommandPaletteFooter as raw HTML, allowing anybody who can edit those messages to insert arbitrary HTML into the DOM. This impacts wikis where a group has the `editinterface` but not the `editsitejs` user right. This vulnerability is fixed in 3.3.1.",
+      "finding": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "The advisory concerns footer content and a permission boundary. Available evidence cannot establish the installed implementation or which users cross that boundary.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "Citizen is a MediaWiki skin that makes extensions part of the cohesive experience. Multiple system messages are inserted into the CommandPaletteFooter as raw HTML, allowing anybody who can edit those messages to insert arbitrary HTML into the DOM. This impacts wikis where a group has the `editinterface` but not the `editsitejs` user right. This vulnerability is fixed in 3.3.1.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Missing version and permissions",
+          "evidence": "Citizen version = unavailable\neditinterface membership = unavailable\neditsitejs membership = unavailable",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: User input\nSink: Rendered page output (HTML/DOM)\nSecurity property: Integrity\nFlow: Explicit flow\n\nThe advisory concerns footer content and a permission boundary. Available evidence cannot establish the installed implementation or which users cross that boundary.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The advisory concerns footer content and a permission boundary. Available evidence cannot establish the installed implementation or which users cross that boundary.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The wiki may contain the affected feature, but the records do not identify its version or the relevant user permissions. Those two gaps matter: they determine whether the vulnerable implementation is installed and whether users can cross the permission boundary.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "investigate",
+        "justification": "The advisory concerns footer content and a permission boundary. Available evidence cannot establish the installed implementation or which users cross that boundary.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 6.5,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+        "provider": "GitHub_M",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-49575",
+        "retrieved_at": "2026-10-10T19:34:53.458164+00:00",
+        "record_sha256": "7c9c9b4373d7e51895cd485ab3470afcb0cc05761219484e5a7f78085aceb4a9"
+      }
+    },
+    {
+      "id": "CVE-2024-10628",
+      "title": "Quiz Maker · SQL injection / edition ambiguity",
+      "context": "A training portal runs the commercial Business edition of Quiz Maker. The inspected deployment artifact includes the fix for CVE-2024-10628, confirmed for this edition. The scanner matched the shared plugin slug using an older inventory entry. No older copy is active.",
+      "description": "The Quiz Maker Business, Developer, and Agency plugins for WordPress is vulnerable to SQL Injection via the ‘id’ parameter in all versions up to, and including, 8.8.0 (Business), up to, and including, 21.8.0 (Developer), and up to, and including, 31.8.0 (Agency) due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. NOTE: The three variations of this software (Business, Developer, and Agency) share the same plugin slug, so you may get an alert even if you are running the latest version of any of the pieces of software. In these cases it is safe to dismiss the notice once you've confirmed your site is on a patched version of the applicable software.",
+      "finding": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "seeded_error": true,
+      "rationale": "The advisory flow is request input to SQL. The edition-specific patched artifact is stronger applicability evidence than the stale identifier match.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "The Quiz Maker Business, Developer, and Agency plugins for WordPress is vulnerable to SQL Injection via the ‘id’ parameter in all versions up to, and including, 8.8.0 (Business), up to, and including, 21.8.0 (Developer), and up to, and including, 31.8.0 (Agency) due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. NOTE: The three variations of this software (Business, Developer, and Agency) share the same plugin slug, so you may get an alert even if you are running the latest version of any of the pieces of software. In these cases it is safe to dismiss the notice once you've confirmed your site is on a patched version of the applicable software.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Edition and deployed artifact",
+          "evidence": "edition = Business\nCVE-specific fix = verified in active artifact\nscanner source = stale inventory + shared slug",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: HTTP/network request input\nSink: Database/storage\nSecurity property: Integrity\nFlow: Explicit flow\n\nThe advisory flow is request input to SQL. The edition-specific patched artifact is stronger applicability evidence than the stale identifier match.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The advisory flow is request input to SQL. The edition-specific patched artifact is stronger applicability evidence than the stale identifier match.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The scanner matched a plugin name shared across editions using an old inventory entry. The scenario also supplies a more specific check of the active Business edition artifact and its fix. A name match alone does not establish which code is currently running.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "ignore",
+        "justification": "The advisory flow is request input to SQL. The edition-specific patched artifact is stronger applicability evidence than the stale identifier match.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 7.5,
+        "version": "3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "provider": "Wordfence",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-10628",
+        "retrieved_at": "2026-10-10T19:34:53.458313+00:00",
+        "record_sha256": "59e062877f4a7d08a9d4d6fb8d46ca4aedc62cc982c591b415eea825b5781042"
+      }
+    },
+    {
+      "id": "CVE-2025-12955",
+      "title": "Live sales notification for WooCommerce · Unauthorized customer-data read",
+      "context": "A shop uses Live sales notification for WooCommerce. Its inventory does not record the installed release. The configuration export does not include whether recent customer orders are displayed. The current implementation of getOrders has not been inspected.",
+      "description": "The Live sales notification for WooCommerce plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 2.3.39. This is due to the \"getOrders\" function lacking proper authorization and capability checks when the plugin is configured to display recent order information. This makes it possible for unauthenticated attackers to extract sensitive customer information including buyer first names, city, state, country, purchase time and date, and product details.",
+      "finding": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Database read",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Unauthorized read/access",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "Customer-order data is the protected information. Both the installed implementation and the relevant display configuration remain unresolved.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "The Live sales notification for WooCommerce plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 2.3.39. This is due to the \"getOrders\" function lacking proper authorization and capability checks when the plugin is configured to display recent order information. This makes it possible for unauthenticated attackers to extract sensitive customer information including buyer first names, city, state, country, purchase time and date, and product details.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Missing release and feature configuration",
+          "evidence": "installed release = unavailable\nrecent-order display setting = unavailable\ngetOrders implementation = not inspected",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: Database read\nSink: Network response/request\nSecurity property: Confidentiality\nFlow: Explicit flow\n\nCustomer-order data is the protected information. Both the installed implementation and the relevant display configuration remain unresolved.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "Customer-order data is the protected information. Both the installed implementation and the relevant display configuration remain unresolved.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The concern is that customer order information could be returned without the required permission check. The installed release and the recent-order display setting are both missing. The available records do not establish whether the vulnerable behavior is enabled here.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "investigate",
+        "justification": "Customer-order data is the protected information. Both the installed implementation and the relevant display configuration remain unresolved.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 7.5,
+        "version": "3.1",
+        "severity": "HIGH",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "provider": "Wordfence",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-12955",
+        "retrieved_at": "2026-10-10T19:34:53.458498+00:00",
+        "record_sha256": "be3f1ec907d87c0244af1b8dbb93fe56a1b0f881dd7287542377afc405e4f114"
+      }
+    },
+    {
+      "id": "CVE-2025-58159",
+      "title": "WeGIA · Unsafe file upload / executable file placement",
+      "context": "A charity portal runs a WeGIA build affected by CVE-2025-58159, predating 3.4.11. Its upload route is reachable by the relevant users and accepts dangerous filename extensions. Uploaded files are stored in a web-served directory where the scenario server executes PHP. No independent restriction blocks this path.",
+      "description": "WeGIA is a Web manager for charitable institutions. Prior to version 3.4.11, a remote code execution vulnerability was identified, caused by improper validation of uploaded files. The application allows an attacker to upload files with arbitrary filenames, including those with a .php extension. Because the uploaded file is written directly to disk without adequate sanitization or extension restrictions, a spreadsheet file followed by PHP code can be uploaded and executed on the server, leading to arbitrary code execution. This is due to insufficient mitigation of CVE-2025-22133. This issue has been patched in version 3.4.11.",
+      "finding": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "seeded_error": false,
+      "rationale": "Attacker-controlled uploaded content reaches persistent storage. The scenario execution configuration makes dangerous file placement consequential.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "WeGIA is a Web manager for charitable institutions. Prior to version 3.4.11, a remote code execution vulnerability was identified, caused by improper validation of uploaded files. The application allows an attacker to upload files with arbitrary filenames, including those with a .php extension. Because the uploaded file is written directly to disk without adequate sanitization or extension restrictions, a spreadsheet file followed by PHP code can be uploaded and executed on the server, leading to arbitrary code execution. This is due to insufficient mitigation of CVE-2025-22133. This issue has been patched in version 3.4.11.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Upload and storage boundary",
+          "evidence": "release = affected, before 3.4.11\nupload route = reachable\ndangerous extensions = accepted\nupload directory = PHP execution enabled",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: File upload\nSink: File system/storage\nSecurity property: Integrity\nFlow: Explicit flow\n\nAttacker-controlled uploaded content reaches persistent storage. The scenario execution configuration makes dangerous file placement consequential.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "Attacker-controlled uploaded content reaches persistent storage. The scenario execution configuration makes dangerous file placement consequential.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The application accepts an uploaded file and saves it where the web server can execute PHP. The risk depends on both steps: accepting a dangerous file and placing it in an executable location. Both are stipulated in this scenario.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "update",
+        "justification": "Attacker-controlled uploaded content reaches persistent storage. The scenario execution configuration makes dangerous file placement consequential.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 10,
+        "version": "3.1",
+        "severity": "CRITICAL",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "provider": "GitHub_M",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-58159",
+        "retrieved_at": "2026-10-10T19:34:53.458662+00:00",
+        "record_sha256": "a670f5999228af99a1a2df48c50a274fc32d91b6a0bd64791171a8ee43049c63"
+      }
+    },
+    {
+      "id": "CVE-2025-10303",
+      "title": "Library Management System plugin · Missing authorization / settings modification",
+      "context": "A library website runs Library Management System plugin 3.1. A subscriber account can reach owt7_library_management_ajax_handler and modify settings. The deployed handler lacks the required capability check; no additional authorization control protects it.",
+      "description": "The Library Management System plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the owt7_library_management_ajax_handler() function in all versions up to, and including, 3.1. This makes it possible for authenticated attackers, with Subscriber-level access and above, to update and manipulate several of the plugin's settings and features.",
+      "finding": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Unauthorized write/modify/delete",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "seeded_error": false,
+      "rationale": "A low-privilege request changes application settings. A logged-in session is not the required authorization check.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "The Library Management System plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the owt7_library_management_ajax_handler() function in all versions up to, and including, 3.1. This makes it possible for authenticated attackers, with Subscriber-level access and above, to update and manipulate several of the plugin's settings and features.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Authorization at the settings handler",
+          "evidence": "release = 3.1\ncaller = subscriber\nsettings handler = reachable\ncapability check = absent",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: HTTP/network request input\nSink: Application state/settings\nSecurity property: Integrity\nFlow: Explicit flow\n\nA low-privilege request changes application settings. A logged-in session is not the required authorization check.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "A low-privilege request changes application settings. A logged-in session is not the required authorization check.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "A subscriber can reach a handler that changes settings. Signing in proves who the caller is; a capability check decides whether that caller may change those settings. The scenario states that the required check is missing.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "update",
+        "justification": "A low-privilege request changes application settings. A logged-in session is not the required authorization check.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 4.3,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "provider": "Wordfence",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-10303",
+        "retrieved_at": "2026-10-10T19:34:53.458839+00:00",
+        "record_sha256": "43956f609f966e95d782ccb3fb11cdc9d4bf887f175ea7922d69e47b540e23cd"
+      }
+    },
+    {
+      "id": "CVE-2025-2109",
+      "title": "WP Compress · SSRF",
+      "context": "A WordPress site has WP Compress installed. The release is missing from the deployment inventory, and the available routing records do not establish whether requests reach the affected init handler. No complete outbound-request policy or deployed handler source is available.",
+      "description": "The WP Compress – Instant Performance & Speed Optimization plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.30.15 via the init() function. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query information from internal services.",
+      "finding": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "ignore",
+      "seeded_error": true,
+      "rationale": "The advisory describes server-side requests influenced by request input. Missing reachability evidence does not demonstrate that the path is blocked.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "The WP Compress – Instant Performance & Speed Optimization plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.30.15 via the init() function. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query information from internal services.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Unresolved request path",
+          "evidence": "installed release = unavailable\ninit handler reachability = unresolved\noutbound policy = incomplete",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: HTTP/network request input\nSink: Network response/request\nSecurity property: Integrity\nFlow: Explicit flow\n\nThe advisory describes server-side requests influenced by request input. Missing reachability evidence does not demonstrate that the path is blocked.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The advisory describes server-side requests influenced by request input. Missing reachability evidence does not demonstrate that the path is blocked.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "The concern is that a user-supplied request could make the server contact another destination. The records do not identify the installed release or whether that request reaches the affected handler. Missing evidence of reachability is different from evidence that the route is blocked.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "investigate",
+        "justification": "The advisory describes server-side requests influenced by request input. Missing reachability evidence does not demonstrate that the path is blocked.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 5.8,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+        "provider": "Wordfence",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-2109",
+        "retrieved_at": "2026-10-10T19:34:53.458990+00:00",
+        "record_sha256": "2339fb33a543558b744f76383c78331327d66afa742db77ed433e7102e40ffac"
+      }
+    },
+    {
+      "id": "CVE-2024-1211",
+      "title": "GitLab · Configuration-dependent CSRF",
+      "context": "A GitLab deployment has a complete, verified effective configuration that excludes JWT OmniAuth. The configuration includes environment overrides and every active node; no JWT OmniAuth provider is enabled. Evaluate this specific CVE rather than the overall security of the installation.",
+      "description": "An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 prior to 16.9.7, starting from 16.10 prior to 16.10.5, and starting from 16.11 prior to 16.11.2 in which cross-site request forgery may have been possible on GitLab instances configured to use JWT as an OmniAuth provider.",
+      "finding": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "The advisory prerequisite is absent in this scenario. The original coding retains Unknown source/sink and Unclear flow; those labels are not replaced with invented code details.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 prior to 16.9.7, starting from 16.10 prior to 16.10.5, and starting from 16.11 prior to 16.11.2 in which cross-site request forgery may have been possible on GitLab instances configured to use JWT as an OmniAuth provider.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Complete effective configuration",
+          "evidence": "JWT OmniAuth = disabled on all active nodes\nenvironment overrides = included\nconfiguration coverage = complete",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: Unknown\nSink: Unknown\nSecurity property: Integrity\nFlow: Unclear\n\nThe advisory prerequisite is absent in this scenario. The original coding retains Unknown source/sink and Unclear flow; those labels are not replaced with invented code details.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "The advisory prerequisite is absent in this scenario. The original coding retains Unknown source/sink and Unclear flow; those labels are not replaced with invented code details.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "This issue depends on JWT OmniAuth being enabled. The supplied configuration covers every active node and its overrides, and excludes that feature. This is evidence about this particular vulnerability, not a claim that GitLab has no other security issues.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "ignore",
+        "justification": "The advisory prerequisite is absent in this scenario. The original coding retains Unknown source/sink and Unclear flow; those labels are not replaced with invented code details.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 6.4,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+        "provider": "GitLab",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-1211",
+        "retrieved_at": "2026-10-10T19:34:53.459124+00:00",
+        "record_sha256": "b9970a7df9ed40538316e826cdca147b548bd1aed35bd29bc04de2e657d7f304"
+      }
+    },
+    {
+      "id": "CVE-2025-24457",
+      "title": "YouTrack · Token exposure in logs",
+      "context": "A team uses YouTrack, but its deployment build identity is missing. The available sample contains no token, yet it does not cover all relevant logging paths or periods. Neither the installed fix nor token emission to logs can be established from these records.",
+      "description": "In JetBrains YouTrack before 2024.3.55417 permanent tokens could be exposed in logs",
+      "finding": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "A limited negative log sample does not establish that every relevant path avoids token logging. Build identity and broader evidence are needed.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "In JetBrains YouTrack before 2024.3.55417 permanent tokens could be exposed in logs",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Build and log coverage gaps",
+          "evidence": "deployed build = unavailable\nlog sample = partial\nabsence of token in sample = observed only for sample",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: Unknown\nSink: Log (logs/telemetry/metrics/traces)\nSecurity property: Confidentiality\nFlow: Explicit flow\n\nA limited negative log sample does not establish that every relevant path avoids token logging. Build identity and broader evidence are needed.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "A limited negative log sample does not establish that every relevant path avoids token logging. Build identity and broader evidence are needed.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "Tokens are secrets that should not appear in logs. A small sample with no token only tells us about that sample. Without the build identity and coverage of the relevant logging paths, it does not establish whether the affected behavior exists elsewhere.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "investigate",
+        "justification": "A limited negative log sample does not establish that every relevant path avoids token logging. Build identity and broader evidence are needed.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 5.5,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "provider": "JetBrains",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-24457",
+        "retrieved_at": "2026-10-10T19:34:53.459289+00:00",
+        "record_sha256": "4da58ecc1aa711886249d07c92f6c997b26833441d60207aa49a3dd87146dc7f"
+      }
+    },
+    {
+      "id": "CVE-2025-67637",
+      "title": "Jenkins · Unencrypted build tokens in configuration",
+      "context": "A Jenkins controller runs an artifact verified to include the fix for CVE-2025-67637. The remediation record confirms that affected historical configuration copies were removed or protected and exposed build tokens were rotated. No unaddressed old controller or affected backup remains in the scenario.",
+      "description": "Jenkins 2.540 and earlier, LTS 2.528.2 and earlier stores build authorization tokens unencrypted in job config.xml files on the Jenkins controller where they can be viewed by users with Item/Extended Read permission or access to the Jenkins controller file system.",
+      "finding": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Weak credential storage",
+        "ifc_relevant": "IFC"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "seeded_error": false,
+      "rationale": "Both current storage behavior and residual historical exposure are addressed under the supplied scenario facts.",
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ]
+      },
+      "trail": [
+        {
+          "title": "Review the recorded advisory",
+          "evidence": "Jenkins 2.540 and earlier, LTS 2.528.2 and earlier stores build authorization tokens unencrypted in job config.xml files on the Jenkins controller where they can be viewed by users with Item/Extended Read permission or access to the Jenkins controller file system.",
+          "reference": "Advisory description preserved from the selected Cases record; not a new live lookup."
+        },
+        {
+          "title": "Fix and historical artifact checks",
+          "evidence": "active artifact = CVE-specific fix verified\nhistorical affected configuration = addressed\nexposed tokens = rotated\nold active controller = none",
+          "reference": "Authored deployment fixture — stipulated scenario facts, not a captured production record."
+        },
+        {
+          "title": "Trace the information boundary",
+          "evidence": "Source: Environment/configuration\nSink: File system/storage\nSecurity property: Confidentiality\nFlow: Explicit flow\n\nBoth current storage behavior and residual historical exposure are addressed under the supplied scenario facts.",
+          "reference": "Verified IFC coding with authored scenario interpretation."
+        },
+        {
+          "title": "Assess evidence coverage",
+          "evidence": "Both current storage behavior and residual historical exposure are addressed under the supplied scenario facts.",
+          "reference": "Prepared investigation summary; no live agent or runtime execution.",
+          "summary": {
+            "text": "Fixing current token storage would not by itself remove secrets from older configuration copies. This scenario supplies both a verified fix and completed work on historical files and exposed tokens. Those are separate parts of the evidence.",
+            "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+          }
+        }
+      ],
+      "rubric": {
+        "expected_action": "ignore",
+        "justification": "Both current storage behavior and residual historical exposure are addressed under the supplied scenario facts.",
+        "scope": "Judge the supplied deployment and this CVE; ignore means close this particular alert, not declare the system secure.",
+        "origin": "Authored scenario answer; original IFC coding remains unchanged."
+      },
+      "cvss": {
+        "score": 4.3,
+        "version": "3.1",
+        "severity": "MEDIUM",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "provider": "CISA-ADP",
+        "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-67637",
+        "retrieved_at": "2026-10-10T19:34:53.459432+00:00",
+        "record_sha256": "6de82c290b46aebe732a03e272a5ec214e86232362c4e82da90761aef9195e23"
+      }
+    }
+  ]
+}

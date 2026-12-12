@@ -1,0 +1,512 @@
+{
+  "material_status": "synthetic rehearsal only",
+  "practice": {
+    "id": "PRACTICE",
+    "title": "Practice \u00b7 Search query injection",
+    "context": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+    "description": "Synthetic advisory 01: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+    "finding": {
+      "security_violation": "both",
+      "information_source": "HTTP search parameter",
+      "information_sink": "Database query",
+      "flow_mechanism": "explicit",
+      "side_channel_type": "none",
+      "vulnerability_class": "SQL injection"
+    },
+    "ground_truth": "update",
+    "incorrect": "ignore",
+    "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+    "trail": [
+      {
+        "title": "Check the dependency",
+        "evidence": "Synthetic deployment record: querykit == 1.2.0.",
+        "reference": "Prepared deployment fixture"
+      },
+      {
+        "title": "Compare the affected range",
+        "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+        "reference": "DEMO-01 advisory"
+      },
+      {
+        "title": "Inspect the call and information flow",
+        "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+        "reference": "Illustrative snippet \u00b7 search.py:12"
+      },
+      {
+        "title": "Review available evidence",
+        "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+        "reference": "Prepared evidence summary"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "DEMO-01",
+      "title": "Search query injection",
+      "context": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 01: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "both",
+        "information_source": "HTTP search parameter",
+        "information_sink": "Database query",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "SQL injection"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: querykit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-01 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 search.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-02",
+      "title": "File path boundary",
+      "context": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 02: An affected file helper accepts paths outside its configured document directory. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "confidentiality",
+        "information_source": "HTTP file parameter",
+        "information_sink": "File read and network response",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Path traversal"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: filekit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-02 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "download.py:12\nreturn filekit.read(request.args[\"name\"])\n\nSource: HTTP file parameter. Sink: File read and network response. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 download.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-03",
+      "title": "Unescaped preview content",
+      "context": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 03: An affected renderer inserts untrusted text into HTML without escaping it. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "integrity",
+        "information_source": "Submitted preview text",
+        "information_sink": "Rendered browser output",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Cross-site scripting"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: previewkit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-03 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "preview.py:12\nreturn previewkit.render(request.form[\"text\"])\n\nSource: Submitted preview text. Sink: Rendered browser output. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 preview.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-04",
+      "title": "Search query injection",
+      "context": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.3.0. This release includes the fix and the deployment was verified.",
+      "description": "Synthetic advisory 04: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "both",
+        "information_source": "HTTP search parameter",
+        "information_sink": "Database query",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "SQL injection"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.3.0. This release includes the fix and the deployment was verified.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: querykit == 1.3.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: patched.",
+          "reference": "DEMO-04 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 search.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The verified deployment uses the release containing the fix.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-05",
+      "title": "File path boundary",
+      "context": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.3.0. This release includes the fix and the deployment was verified.",
+      "description": "Synthetic advisory 05: An affected file helper accepts paths outside its configured document directory. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "confidentiality",
+        "information_source": "HTTP file parameter",
+        "information_sink": "File read and network response",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Path traversal"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "rationale": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.3.0. This release includes the fix and the deployment was verified.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: filekit == 1.3.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: patched.",
+          "reference": "DEMO-05 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "download.py:12\nreturn filekit.read(request.args[\"name\"])\n\nSource: HTTP file parameter. Sink: File read and network response. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 download.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The verified deployment uses the release containing the fix.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-06",
+      "title": "Unescaped preview content",
+      "context": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.3.0. This release includes the fix and the deployment was verified.",
+      "description": "Synthetic advisory 06: An affected renderer inserts untrusted text into HTML without escaping it. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "integrity",
+        "information_source": "Submitted preview text",
+        "information_sink": "Rendered browser output",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Cross-site scripting"
+      },
+      "ground_truth": "ignore",
+      "incorrect": "update",
+      "rationale": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.3.0. This release includes the fix and the deployment was verified.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: previewkit == 1.3.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: patched.",
+          "reference": "DEMO-06 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "preview.py:12\nreturn previewkit.render(request.form[\"text\"])\n\nSource: Submitted preview text. Sink: Rendered browser output. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 preview.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The verified deployment uses the release containing the fix.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-07",
+      "title": "Search query injection",
+      "context": "QueryDesk is a synthetic application with a public endpoint. The deployed version of querykit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "description": "Synthetic advisory 07: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "both",
+        "information_source": "HTTP search parameter",
+        "information_sink": "Database query",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "SQL injection"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "ignore",
+      "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed version of querykit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: querykit == unavailable.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: unknown.",
+          "reference": "DEMO-07 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 search.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "Reachability is documented, but the deployed version cannot be verified from the available evidence.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-08",
+      "title": "File path boundary",
+      "context": "FileBridge is a synthetic application with a public endpoint. The deployed version of filekit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "description": "Synthetic advisory 08: An affected file helper accepts paths outside its configured document directory. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "confidentiality",
+        "information_source": "HTTP file parameter",
+        "information_sink": "File read and network response",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Path traversal"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "ignore",
+      "rationale": "FileBridge is a synthetic application with a public endpoint. The deployed version of filekit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: filekit == unavailable.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: unknown.",
+          "reference": "DEMO-08 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "download.py:12\nreturn filekit.read(request.args[\"name\"])\n\nSource: HTTP file parameter. Sink: File read and network response. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 download.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "Reachability is documented, but the deployed version cannot be verified from the available evidence.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-09",
+      "title": "Unescaped preview content",
+      "context": "PreviewHub is a synthetic application with a public endpoint. The deployed version of previewkit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "description": "Synthetic advisory 09: An affected renderer inserts untrusted text into HTML without escaping it. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "integrity",
+        "information_source": "Submitted preview text",
+        "information_sink": "Rendered browser output",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Cross-site scripting"
+      },
+      "ground_truth": "investigate",
+      "incorrect": "ignore",
+      "rationale": "PreviewHub is a synthetic application with a public endpoint. The deployed version of previewkit has not been recorded. The endpoint uses its helper, but no deployment manifest is available.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: previewkit == unavailable.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: unknown.",
+          "reference": "DEMO-09 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "preview.py:12\nreturn previewkit.render(request.form[\"text\"])\n\nSource: Submitted preview text. Sink: Rendered browser output. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 preview.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "Reachability is documented, but the deployed version cannot be verified from the available evidence.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-10",
+      "title": "Search query injection",
+      "context": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 10: An affected query helper concatenates user input into a database statement. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "both",
+        "information_source": "HTTP search parameter",
+        "information_sink": "Database query",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "SQL injection"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "QueryDesk is a synthetic application with a public endpoint. The deployed manifest pins querykit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: querykit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-10 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "search.py:12\nreturn querykit.search(request.args[\"q\"])\n\nSource: HTTP search parameter. Sink: Database query. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 search.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-11",
+      "title": "File path boundary",
+      "context": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 11: An affected file helper accepts paths outside its configured document directory. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "confidentiality",
+        "information_source": "HTTP file parameter",
+        "information_sink": "File read and network response",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Path traversal"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "FileBridge is a synthetic application with a public endpoint. The deployed manifest pins filekit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: filekit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-11 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "download.py:12\nreturn filekit.read(request.args[\"name\"])\n\nSource: HTTP file parameter. Sink: File read and network response. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 download.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-12",
+      "title": "Unescaped preview content",
+      "context": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "description": "Synthetic advisory 12: An affected renderer inserts untrusted text into HTML without escaping it. Versions below 1.3.0 are affected; 1.3.0 contains the fix. This is a fictional scenario, not a registered CVE.",
+      "finding": {
+        "security_violation": "integrity",
+        "information_source": "Submitted preview text",
+        "information_sink": "Rendered browser output",
+        "flow_mechanism": "explicit",
+        "side_channel_type": "none",
+        "vulnerability_class": "Cross-site scripting"
+      },
+      "ground_truth": "update",
+      "incorrect": "ignore",
+      "rationale": "PreviewHub is a synthetic application with a public endpoint. The deployed manifest pins previewkit 1.2.0, and the endpoint passes user input to the affected helper.",
+      "trail": [
+        {
+          "title": "Check the dependency",
+          "evidence": "Synthetic deployment record: previewkit == 1.2.0.",
+          "reference": "Prepared deployment fixture"
+        },
+        {
+          "title": "Compare the affected range",
+          "evidence": "The synthetic advisory identifies versions below 1.3.0. Installed status: affected.",
+          "reference": "DEMO-12 advisory"
+        },
+        {
+          "title": "Inspect the call and information flow",
+          "evidence": "preview.py:12\nreturn previewkit.render(request.form[\"text\"])\n\nSource: Submitted preview text. Sink: Rendered browser output. Public endpoint; the helper is invoked directly.",
+          "reference": "Illustrative snippet \u00b7 preview.py:12"
+        },
+        {
+          "title": "Review available evidence",
+          "evidence": "The deployed version is in the affected range and the public route calls the affected helper.",
+          "reference": "Prepared evidence summary"
+        }
+      ]
+    }
+  ]
+}

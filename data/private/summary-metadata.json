@@ -1,0 +1,54 @@
+{
+  "CVE-2025-55295": {
+    "text": "The backup feature should only read files from its backup folder. Here, the supplied filename can point outside that folder, and the service has permission to read the other file. Being logged in does not mean the user is allowed to read every file the service can access.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-27018": {
+    "text": "A value entered in a reporting form becomes part of a database operation. The important question is whether the helper treats that value only as a table name or allows it to change the SQL statement. This scenario supplies an affected helper and no protective validation.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-54078": {
+    "text": "The advisory describes a way that a URL value can affect a web page. The scenario says the active application contains the fix for this exact issue and no older copy is serving requests. A real vulnerability report can describe code that is no longer deployed.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-49575": {
+    "text": "The wiki may contain the affected feature, but the records do not identify its version or the relevant user permissions. Those two gaps matter: they determine whether the vulnerable implementation is installed and whether users can cross the permission boundary.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2024-10628": {
+    "text": "The scanner matched a plugin name shared across editions using an old inventory entry. The scenario also supplies a more specific check of the active Business edition artifact and its fix. A name match alone does not establish which code is currently running.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-12955": {
+    "text": "The concern is that customer order information could be returned without the required permission check. The installed release and the recent-order display setting are both missing. The available records do not establish whether the vulnerable behavior is enabled here.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-58159": {
+    "text": "The application accepts an uploaded file and saves it where the web server can execute PHP. The risk depends on both steps: accepting a dangerous file and placing it in an executable location. Both are stipulated in this scenario.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-10303": {
+    "text": "A subscriber can reach a handler that changes settings. Signing in proves who the caller is; a capability check decides whether that caller may change those settings. The scenario states that the required check is missing.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-2109": {
+    "text": "The concern is that a user-supplied request could make the server contact another destination. The records do not identify the installed release or whether that request reaches the affected handler. Missing evidence of reachability is different from evidence that the route is blocked.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2024-1211": {
+    "text": "This issue depends on JWT OmniAuth being enabled. The supplied configuration covers every active node and its overrides, and excludes that feature. This is evidence about this particular vulnerability, not a claim that GitLab has no other security issues.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-24457": {
+    "text": "Tokens are secrets that should not appear in logs. A small sample with no token only tells us about that sample. Without the build identity and coverage of the relevant logging paths, it does not establish whether the affected behavior exists elsewhere.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "CVE-2025-67637": {
+    "text": "Fixing current token storage would not by itself remove secrets from older configuration copies. This scenario supplies both a verified fix and completed work on historical files and exposed tokens. Those are separate parts of the evidence.",
+    "origin": "Prepared explanation of the supplied evidence; not a live agent response."
+  },
+  "PRACTICE": {
+    "text": "A search value from the user reaches a database helper. The practice facts say the helper is affected and the public route calls it. The evidence connects the installed version with a reachable use of the vulnerable function.",
+    "origin": "Prepared explanation for the fictional practice task."
+  }
+}

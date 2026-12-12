@@ -1,0 +1,122 @@
+{
+  "CVE-2025-55295": {
+    "score": 6.5,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+    "provider": "GitHub_M",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-55295",
+    "retrieved_at": "2026-10-10T19:34:53.457391+00:00",
+    "record_sha256": "e0882fefb84f9579b7dd6b131cc5cee73bbb20dd1026d0be2d81204ca0885362"
+  },
+  "CVE-2025-27018": {
+    "score": 6.3,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+    "provider": "CISA-ADP",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-27018",
+    "retrieved_at": "2026-10-10T19:34:53.457809+00:00",
+    "record_sha256": "c3fe4413b1b8b877662e1608fdcaefb6a33a3450d391b83eb6a8d03404d05a93"
+  },
+  "CVE-2025-54078": {
+    "score": 6.5,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "provider": "GitHub_M",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-54078",
+    "retrieved_at": "2026-10-10T19:34:53.457996+00:00",
+    "record_sha256": "dfe87e11d8c7eeecac8816fd7b20d670b35661a918cedbd25a676e236d4c5504"
+  },
+  "CVE-2025-49575": {
+    "score": 6.5,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:N",
+    "provider": "GitHub_M",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-49575",
+    "retrieved_at": "2026-10-10T19:34:53.458164+00:00",
+    "record_sha256": "7c9c9b4373d7e51895cd485ab3470afcb0cc05761219484e5a7f78085aceb4a9"
+  },
+  "CVE-2024-10628": {
+    "score": 7.5,
+    "version": "3.1",
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "provider": "Wordfence",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-10628",
+    "retrieved_at": "2026-10-10T19:34:53.458313+00:00",
+    "record_sha256": "59e062877f4a7d08a9d4d6fb8d46ca4aedc62cc982c591b415eea825b5781042"
+  },
+  "CVE-2025-12955": {
+    "score": 7.5,
+    "version": "3.1",
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "provider": "Wordfence",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-12955",
+    "retrieved_at": "2026-10-10T19:34:53.458498+00:00",
+    "record_sha256": "be3f1ec907d87c0244af1b8dbb93fe56a1b0f881dd7287542377afc405e4f114"
+  },
+  "CVE-2025-58159": {
+    "score": 10,
+    "version": "3.1",
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "provider": "GitHub_M",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-58159",
+    "retrieved_at": "2026-10-10T19:34:53.458662+00:00",
+    "record_sha256": "a670f5999228af99a1a2df48c50a274fc32d91b6a0bd64791171a8ee43049c63"
+  },
+  "CVE-2025-10303": {
+    "score": 4.3,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+    "provider": "Wordfence",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-10303",
+    "retrieved_at": "2026-10-10T19:34:53.458839+00:00",
+    "record_sha256": "43956f609f966e95d782ccb3fb11cdc9d4bf887f175ea7922d69e47b540e23cd"
+  },
+  "CVE-2025-2109": {
+    "score": 5.8,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+    "provider": "Wordfence",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-2109",
+    "retrieved_at": "2026-10-10T19:34:53.458990+00:00",
+    "record_sha256": "2339fb33a543558b744f76383c78331327d66afa742db77ed433e7102e40ffac"
+  },
+  "CVE-2024-1211": {
+    "score": 6.4,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+    "provider": "GitLab",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2024-1211",
+    "retrieved_at": "2026-10-10T19:34:53.459124+00:00",
+    "record_sha256": "b9970a7df9ed40538316e826cdca147b548bd1aed35bd29bc04de2e657d7f304"
+  },
+  "CVE-2025-24457": {
+    "score": 5.5,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "provider": "JetBrains",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-24457",
+    "retrieved_at": "2026-10-10T19:34:53.459289+00:00",
+    "record_sha256": "4da58ecc1aa711886249d07c92f6c997b26833441d60207aa49a3dd87146dc7f"
+  },
+  "CVE-2025-67637": {
+    "score": 4.3,
+    "version": "3.1",
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+    "provider": "CISA-ADP",
+    "source_url": "https://www.cve.org/CVERecord?id=CVE-2025-67637",
+    "retrieved_at": "2026-10-10T19:34:53.459432+00:00",
+    "record_sha256": "6de82c290b46aebe732a03e272a5ec214e86232362c4e82da90761aef9195e23"
+  }
+}

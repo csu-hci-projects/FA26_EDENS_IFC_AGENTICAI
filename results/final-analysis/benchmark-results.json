@@ -1,0 +1,54 @@
+{
+  "n_cves": 120,
+  "comparison": "Reese vs finalized Project corrected reference, not independent inter-annotator reliability",
+  "fields": {
+    "language": {
+      "n": 120,
+      "agreements": 116,
+      "observed": 0.9666666666666667,
+      "kappa": 0.9220399545233068
+    },
+    "domain": {
+      "n": 120,
+      "agreements": 115,
+      "observed": 0.9583333333333334,
+      "kappa": 0.9226804123711341
+    },
+    "security_violation": {
+      "n": 120,
+      "agreements": 117,
+      "observed": 0.975,
+      "kappa": 0.9191919191919191
+    },
+    "flow_type": {
+      "n": 120,
+      "agreements": 117,
+      "observed": 0.975,
+      "kappa": 0.923076923076923
+    },
+    "information_source": {
+      "n": 120,
+      "agreements": 113,
+      "observed": 0.9416666666666667,
+      "kappa": 0.9249195566678584
+    },
+    "information_sink": {
+      "n": 120,
+      "agreements": 112,
+      "observed": 0.9333333333333333,
+      "kappa": 0.9220842464085708
+    },
+    "vulnerability_class": {
+      "n": 120,
+      "agreements": 112,
+      "observed": 0.9333333333333333,
+      "kappa": 0.9241646259578166
+    },
+    "ifc_relevant": {
+      "n": 120,
+      "agreements": 119,
+      "observed": 0.9916666666666667,
+      "kappa": 0.9289099526066353
+    }
+  }
+}

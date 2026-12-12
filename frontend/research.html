@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IFC Agentic Research</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/research.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">◈ <span>IFC Agentic Research</span></a><span class="header-label">ANNOTATION REVIEW</span><span
+        class="demo">RESEARCHER ACCESS</span></header>
+<main class="research-main">
+    <div id="error" role="alert" hidden></div>
+    <div id="research">
+        <div class="eyebrow">PRIVATE RESEARCH MATERIALS</div>
+        <h1>Review your CVE annotations.</h1>
+        <p>This view compares independent labels. Source workbooks are read-only and are never served by the
+            application.</p>
+        <form id="unlock" class="card"><label for="key">Local research access key</label><input id="key" type="password"
+                                                                                                required
+                                                                                                autocomplete="off">
+            <p class="muted">Start the server with <code>--research</code>. Paste only the key from the first line of <code>data/private/research-access.key</code>.
+                Access lasts until this page is closed, refreshed, or locked.</p>
+            <button>Unlock annotation review</button>
+        </form>
+        <a href="/">Return to testing</a></div>
+</main>
+</body>
+</html>

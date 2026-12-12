@@ -1,0 +1,18 @@
+cve_id,case_id,field,sheet,row,old,new,status
+CVE-2025-3347,1,information_source,Cases,3,HTTP/network request input,URL Parameter,applied
+CVE-2025-3832,17,information_source,Cases,19,HTTP/network request input,User input,applied
+CVE-2025-10788,19,information_source,Cases,21,HTTP/network request input,URL Parameter,applied
+CVE-2025-15204,20,flow_type,Cases,22,Unclear,Explicit flow,applied
+CVE-2025-15204,20,information_source,Cases,22,Unknown,HTTP/network request input,applied
+CVE-2024-10628,24,language,Cases,26,Unknown,PHP,applied
+CVE-2025-54078,47,information_source,Cases,49,HTTP/network request input,URL Parameter,applied
+CVE-2025-58159,48,language,Cases,50,Unknown,PHP,applied
+CVE-2024-57777,61,flow_type,Cases,63,Unclear,Explicit flow,applied
+CVE-2024-57777,61,information_source,Cases,63,Unknown,URL Parameter,applied
+CVE-2025-51951,77,flow_type,Cases,79,Unclear,Explicit flow,applied
+CVE-2025-51951,77,information_source,Cases,79,Unknown,User input,applied
+CVE-2024-55060,97,flow_type,Cases,99,Unclear,Explicit flow,applied
+CVE-2024-55060,97,information_source,Cases,99,Unknown,URL Parameter,applied
+CVE-2011-10035,100,vulnerability_class,Cases,102,Search path / insecure loading,Other,applied
+CVE-2025-27018,102,language,Cases,104,Unknown,Python,applied
+CVE-2024-13373,111,vulnerability_class,Cases,113,Unauthorized write/modify/delete,Cross-user/object access,applied

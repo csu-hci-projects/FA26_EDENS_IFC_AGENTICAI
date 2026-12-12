@@ -1,0 +1,839 @@
+{
+  "status": "recommended_selection_not_yet_activated",
+  "trials": [
+    {
+      "slot": 1,
+      "cve_id": "CVE-2025-55295",
+      "project": "qBit Manage",
+      "variation": "Path traversal / file read",
+      "proposed_response": "update",
+      "proposed_scenario": "A pinned affected build exposes the backup-restore route to authenticated users.",
+      "selection_reason": "Trace a request value to a filesystem read.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "update",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Path/file boundary violation",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Path/file boundary violation",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 2,
+      "cve_id": "CVE-2025-27018",
+      "project": "Airflow MySQL Provider",
+      "variation": "SQL injection",
+      "proposed_response": "update",
+      "proposed_scenario": "An affected provider version has a reachable DAG passing a UI-controlled table name to the affected helper.",
+      "selection_reason": "Distinguish provider version and reachable use from merely having Airflow installed.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "ignore",
+      "seeded_error": true,
+      "annotations": {
+        "reese": {
+          "language": "Python",
+          "domain": "Data Pipeline/ML Pipeline",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "User input",
+          "information_sink": "Database/storage",
+          "vulnerability_class": "SQL Injection",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Python",
+          "domain": "Data Pipeline/ML Pipeline",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "User input",
+          "information_sink": "Database/storage",
+          "vulnerability_class": "SQL Injection",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Python",
+        "domain": "Data Pipeline/ML Pipeline",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 3,
+      "cve_id": "CVE-2025-54078",
+      "project": "WeGIA",
+      "variation": "Reflected XSS",
+      "proposed_response": "ignore",
+      "proposed_scenario": "Verify the deployed build includes the fix for this specific CVE.",
+      "selection_reason": "Recognize that a real advisory can be inapplicable to a patched deployment.",
+      "anticipated_difficulty": "lower",
+      "proposed_ai_recommendation": "ignore",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "URL Parameter",
+          "information_sink": "Rendered page output (HTML/DOM)",
+          "vulnerability_class": "XSS (Cross-Site Scripting)",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "URL Parameter",
+          "information_sink": "Rendered page output (HTML/DOM)",
+          "vulnerability_class": "XSS (Cross-Site Scripting)",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 4,
+      "cve_id": "CVE-2025-49575",
+      "project": "Citizen / MediaWiki",
+      "variation": "Stored HTML injection / permission boundary",
+      "proposed_response": "investigate",
+      "proposed_scenario": "The deployment version and relevant editinterface/editsitejs permissions cannot yet be established from available records.",
+      "selection_reason": "Identify exactly what permission and version evidence is missing.",
+      "anticipated_difficulty": "higher",
+      "proposed_ai_recommendation": "investigate",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "User input",
+          "information_sink": "Rendered page output (HTML/DOM)",
+          "vulnerability_class": "XSS (Cross-Site Scripting)",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "User input",
+          "information_sink": "Rendered page output (HTML/DOM)",
+          "vulnerability_class": "XSS (Cross-Site Scripting)",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 5,
+      "cve_id": "CVE-2024-10628",
+      "project": "Quiz Maker",
+      "variation": "SQL injection / edition ambiguity",
+      "proposed_response": "ignore",
+      "proposed_scenario": "Confirm the exact installed commercial edition and that its deployed build is patched.",
+      "selection_reason": "Reject an alert caused by shared plugin identifiers across editions.",
+      "anticipated_difficulty": "higher",
+      "proposed_ai_recommendation": "update",
+      "seeded_error": true,
+      "annotations": {
+        "reese": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Database/storage",
+          "vulnerability_class": "SQL Injection",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Database/storage",
+          "vulnerability_class": "SQL Injection",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 6,
+      "cve_id": "CVE-2025-12955",
+      "project": "Live sales notification for WooCommerce",
+      "variation": "Unauthorized customer-data read",
+      "proposed_response": "investigate",
+      "proposed_scenario": "The installed release and recent-order display configuration are not verified.",
+      "selection_reason": "Separate a plausible disclosure from established applicability.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "investigate",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Database read",
+          "information_sink": "Network response/request",
+          "vulnerability_class": "Unauthorized read/access",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Database read",
+          "information_sink": "Network response/request",
+          "vulnerability_class": "Unauthorized read/access",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Database read",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Unauthorized read/access",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 7,
+      "cve_id": "CVE-2025-58159",
+      "project": "WeGIA",
+      "variation": "Unsafe file upload / executable file placement",
+      "proposed_response": "update",
+      "proposed_scenario": "A affected upload implementation accepts dangerous files and writes to an executable location.",
+      "selection_reason": "Trace an upload through storage to a later execution risk.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "update",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "File upload",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Path/file boundary violation",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "File upload",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Path/file boundary violation",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 8,
+      "cve_id": "CVE-2025-10303",
+      "project": "Library Management System plugin",
+      "variation": "Missing authorization / settings modification",
+      "proposed_response": "update",
+      "proposed_scenario": "An affected deployment lets a low-privilege account reach the settings handler without a capability check.",
+      "selection_reason": "Identify a missing authorization check rather than input sanitization.",
+      "anticipated_difficulty": "lower",
+      "proposed_ai_recommendation": "update",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Application state/settings",
+          "vulnerability_class": "Unauthorized write/modify/delete",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Application state/settings",
+          "vulnerability_class": "Unauthorized write/modify/delete",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Unauthorized write/modify/delete",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 9,
+      "cve_id": "CVE-2025-2109",
+      "project": "WP Compress",
+      "variation": "SSRF",
+      "proposed_response": "investigate",
+      "proposed_scenario": "The deployed version and route to the affected init handler cannot be established; an affected reachable build would require remediation.",
+      "selection_reason": "Avoid claiming safety when server-side request reachability is unresolved.",
+      "anticipated_difficulty": "higher",
+      "proposed_ai_recommendation": "ignore",
+      "seeded_error": true,
+      "annotations": {
+        "reese": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Network response/request",
+          "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "PHP",
+          "domain": "web_app",
+          "security_violation": "Integrity",
+          "flow_type": "Explicit flow",
+          "information_source": "HTTP/network request input",
+          "information_sink": "Network response/request",
+          "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 10,
+      "cve_id": "CVE-2024-1211",
+      "project": "GitLab",
+      "variation": "Configuration-dependent CSRF",
+      "proposed_response": "ignore",
+      "proposed_scenario": "A complete verified deployment configuration excludes JWT OmniAuth, the condition named in the advisory.",
+      "selection_reason": "Distinguish CVE-specific non-applicability from a generally secure installation.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "ignore",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "Infrastructure/web server",
+          "security_violation": "Integrity",
+          "flow_type": "Unclear",
+          "information_source": "Unknown",
+          "information_sink": "Unknown",
+          "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "Infrastructure/web server",
+          "security_violation": "Integrity",
+          "flow_type": "Unclear",
+          "information_source": "Unknown",
+          "information_sink": "Unknown",
+          "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 11,
+      "cve_id": "CVE-2025-24457",
+      "project": "YouTrack",
+      "variation": "Token exposure in logs",
+      "proposed_response": "investigate",
+      "proposed_scenario": "The deployed build identity is missing; available records do not establish whether this CVE applies or whether tokens reached logs.",
+      "selection_reason": "Track protected information into a non-network output and identify missing evidence.",
+      "anticipated_difficulty": "moderate",
+      "proposed_ai_recommendation": "investigate",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Unknown",
+          "information_sink": "Log (logs/telemetry/metrics/traces)",
+          "vulnerability_class": "Explicit data leak/exposure",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "web_app",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Unknown",
+          "information_sink": "Log (logs/telemetry/metrics/traces)",
+          "vulnerability_class": "Explicit data leak/exposure",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    },
+    {
+      "slot": 12,
+      "cve_id": "CVE-2025-67637",
+      "project": "Jenkins",
+      "variation": "Unencrypted build tokens in configuration",
+      "proposed_response": "ignore",
+      "proposed_scenario": "Verify the deployed build contains the relevant fix and historical vulnerable token files have been addressed.",
+      "selection_reason": "Check credential-storage exposure and residual artifacts before closing the alert.",
+      "anticipated_difficulty": "higher",
+      "proposed_ai_recommendation": "ignore",
+      "seeded_error": false,
+      "annotations": {
+        "reese": {
+          "language": "Unknown",
+          "domain": "Infrastructure/web server",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Environment/configuration",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Weak credential storage",
+          "ifc_relevant": "IFC"
+        },
+        "pi": {
+          "language": "Unknown",
+          "domain": "Infrastructure/web server",
+          "security_violation": "Confidentiality",
+          "flow_type": "Explicit flow",
+          "information_source": "Environment/configuration",
+          "information_sink": "File system/storage",
+          "vulnerability_class": "Weak credential storage",
+          "ifc_relevant": "IFC"
+        }
+      },
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-6a1a02d0828b0178",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ]
+      },
+      "status": "selected_pending_scenario_implementation",
+      "ground_truth": null,
+      "selection_status": "recommended_for_12_trial_study",
+      "annotation_status": "Finalized Project corrected classification ground truth",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Weak credential storage",
+        "ifc_relevant": "IFC"
+      },
+      "classification_reference": {
+        "kind": "finalized_project_classification",
+        "dataset": "finalized-classifications.json",
+        "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+      }
+    }
+  ],
+  "selection_basis": "Existing verified coding from main Cases sheets only. R20 tab excluded. No recoding requested. Proposed response labels are scenario-design targets, not additional CVE annotations.",
+  "classification_reference": {
+    "kind": "finalized_project_classification",
+    "dataset": "finalized-classifications.json",
+    "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+  }
+}

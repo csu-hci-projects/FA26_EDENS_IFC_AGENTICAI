@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IFC Agentic Research</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">◈ <span>IFC Agentic Research</span></a><span class="header-label">VULNERABILITY RESPONSE</span><span
+        class="demo">PROTOTYPE</span></header>
+<div class="shell">
+    <aside>
+        <div class="eyebrow">RESEARCH WORKSPACE</div>
+        <h2>Evidence.<br>Inspection.<br>Decision.</h2>
+        <p>Explore how visible investigation supports vulnerability-response decisions.</p>
+        <nav aria-label="Study progress" id="progress"></nav>
+        <div class="aside-note">Synthetic materials<br>Prepared findings & evidence<br>Local session storage</div>
+    </aside>
+    <main>
+        <div id="error" role="alert" hidden></div>
+        <div id="app"></div>
+    </main>
+</div>
+<footer>IFC Agentic Research <span>Method prototype · REDENS CSU</span></footer>
+<template id="study-consent">
+<article class="card consent-form" aria-labelledby="consent-title">
+    <h1 id="consent-title" tabindex="-1">Consent to Take Part in a Class Project Study</h1>
+    <p>Course: CS 567, 3D User Interfaces and Human-Centered Spatial AI, Colorado State University, Fall 2026<br>
+        Project title: Human-Centered Agentic Vulnerability Analysis<br>
+        Student team: Reese Edens<br>
+        Course instructor: Dr. Francisco R. Ortega, Department of Computer Science<br>
+        Form version date: 11/18/2026</p>
+    <h2>This is a class project</h2>
+    <p>This study is part of a graduate course assignment. It is not a research study reviewed by the CSU Institutional Review Board. The results will be used only for coursework. They will not be published or presented outside the class, including at conferences or in journals. The final class report (PDF) may be shared with the class as a course exercise or in the course repository.</p>
+    <h2>Your participation is voluntary</h2>
+    <p>Taking part is completely up to you. You can stop at any time, for any reason, without any penalty. If you are a CSU student, choosing not to take part or stopping early will not affect your grades or your standing in any course.</p>
+    <h2>Purpose of the project</h2>
+    <p>We want to learn if showing supporting evidence alongside an AI security recommendation helps people decide how to respond to software vulnerabilities. We will compare decisions made using vulnerability descriptions with decisions made when additional resources prepared by the AI agent are also available.</p>
+    <h2>What you will be asked to do</h2>
+    <p>You will use a computer and a web-based tool prototype. You may participate on the CSU campus or access the tool independently at a time and location convenient to you. You will be asked to:</p>
+    <ul>
+        <li>Review this consent form and ask any questions before deciding whether to participate.</li>
+        <li>Answer brief questions about your programming experience and prior security coursework.</li>
+        <li>Complete one practice task to become familiar with the interface. Tasks will involve reviewing information about a hypothetical software vulnerability and choose whether the developer should update or remediate, ignore, or investigate further.</li>
+        <li>Complete six additional tasks on your own.</li>
+        <li>After each task, answer short questions about the decision you made.</li>
+        <li>Complete a short questionnaire about your experience using the tool. You may also provide optional final feedback.</li>
+        <li>Read a final summary of the study materials. You may contact the student team with any remaining questions.</li>
+    </ul>
+    <p>The agent assisted documentation are prepared study materials rather than a live AI agent. Some recommendations are intentionally incorrect so we can study how people evaluate AI-generated advice.</p>
+    <p>The software will save your responses, task and questionnaire completion times, and interactions such as opening supporting evidence or explanations. No audio or video will be recorded.</p>
+    <p>The session will take about 30–40 minutes.</p>
+    <h2>Who can take part</h2>
+    <p>To take part you must meet these criteria:</p>
+    <ul>
+        <li>You are 18 years of age or older.</li>
+        <li>You are currently enrolled at CSU.</li>
+        <li>You have completed or are currently enrolled in at least one security-focused programming course.</li>
+    </ul>
+    <h2>Risks and discomforts</h2>
+    <ul>
+        <li>Reading and using a computer may cause temporary eyestrain or fatigue.</li>
+        <li>Evaluating technical information and uncertain or incorrect recommendations may cause frustration or mental fatigue.</li>
+        <li>There is a risk that someone could access your study information without permission. We will use the protections described below to reduce this risk.</li>
+    </ul>
+    <p>You may take a break or stop at any time.</p>
+    <h2>Benefits</h2>
+    <p>You will not receive a direct benefit from taking part, other than the experience of trying a new interface.</p>
+    <h2>How your information is protected</h2>
+    <p>We will use a participant code. Please do not include your name, email address, passwords, private code, or other identifying or confidential information in your participant code or written responses.</p>
+    <p>The study data will include your programming background, prior security coursework, decisions, questionnaire responses, optional feedback, completion times, and interface interactions.</p>
+    <p>Digital data will be stored in restricted-access storage. Consent records will be kept separate from response data. Nothing in the class report will identify you. Data will be deleted when the semester ends or the project is completed, and no later than one year after the end of the class.</p>
+    <h2>Questions</h2>
+    <p>If you have questions about the project, or if you feel pressured to take part, contact the student team at reese.edens@colostate.edu or the course instructor, Dr. Francisco R. Ortega, at fortega@colostate.edu.</p>
+    <h2>Your consent</h2>
+    <p>I have read this form (or had it read to me), I have had my questions answered, and I agree to take part in this class project.</p>
+    <h3>For paper or verbal consent</h3>
+    <p>YES ☐ &nbsp; NO ☐</p>
+    <p>Participant name: ________________________________</p>
+    <p>Participant signature: ________________________________<br>
+        Date: ______________</p>
+    <p>Name of team member obtaining consent: ________________________________</p>
+    <p><em>For verbal consent, the team member reads this form aloud, records the participant’s YES or NO answers, and offers the participant a copy.</em></p>
+    <h3>For online consent</h3>
+    <div class="actions">
+        <button type="button" class="secondary" id="decline-consent">No, I do not agree</button>
+        <button type="button" id="accept-consent">Yes, I agree and want to continue</button>
+    </div>
+</article>
+</template>
+</body>
+</html>

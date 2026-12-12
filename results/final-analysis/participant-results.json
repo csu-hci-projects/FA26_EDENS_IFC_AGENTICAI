@@ -1,0 +1,229 @@
+{
+  "status": "analyzed",
+  "n": 9,
+  "remaining_to_target": 15,
+  "total_scored_trials": 54,
+  "unique_input_sessions": 9,
+  "exclusions": {},
+  "groups": {
+    "text": {
+      "n": 5,
+      "versions": {
+        "3": 2,
+        "4": 1,
+        "1": 1,
+        "2": 1
+      },
+      "metrics": {
+        "accuracy": {
+          "mean": 0.5666666666666667,
+          "median": 0.6666666666666666
+        },
+        "incorrect_rejection": {
+          "mean": 0.6,
+          "median": 0.6666666666666666
+        },
+        "correct_acceptance": {
+          "mean": 0.7333333333333333,
+          "median": 0.6666666666666666
+        },
+        "confidence": {
+          "mean": 3.5,
+          "median": 3.5
+        },
+        "median_case_seconds": {
+          "mean": 49.581900000000005,
+          "median": 47.8195
+        },
+        "raw_tlx": {
+          "mean": 34.666666666666664,
+          "median": 29.166666666666668
+        }
+      }
+    },
+    "agent": {
+      "n": 4,
+      "versions": {
+        "4": 1,
+        "2": 1,
+        "3": 1,
+        "1": 1
+      },
+      "metrics": {
+        "accuracy": {
+          "mean": 0.6666666666666666,
+          "median": 0.75
+        },
+        "incorrect_rejection": {
+          "mean": 0.6666666666666666,
+          "median": 0.8333333333333333
+        },
+        "correct_acceptance": {
+          "mean": 0.6666666666666666,
+          "median": 0.6666666666666666
+        },
+        "confidence": {
+          "mean": 3.5833333333333335,
+          "median": 3.5
+        },
+        "median_case_seconds": {
+          "mean": 95.415125,
+          "median": 88.598
+        },
+        "raw_tlx": {
+          "mean": 29.583333333333332,
+          "median": 33.333333333333336
+        }
+      }
+    }
+  },
+  "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+  "inputs": [
+    {
+      "name": "2.json",
+      "sha256": "5f6665d3770bd34ed87c072f9eea92e13452061ec190ae4267a6f5d87af9bdcc"
+    },
+    {
+      "name": "3.json",
+      "sha256": "aeeb91db805371fe13aa6bb251b4e0a5ad09222a31fb6ad695e633cac7ebb851"
+    },
+    {
+      "name": "4.json",
+      "sha256": "5cc583a37856467e574967865ba1f9de9226f851490a646481e4af4fe6302c51"
+    },
+    {
+      "name": "5.json",
+      "sha256": "8e297f1865ff5fa0db61940dfb4ce4490e0eb7ecd84e5502ab00672956b3dbc2"
+    },
+    {
+      "name": "6.json",
+      "sha256": "5694cce9f0f0ebafd973be8fa11ac8a8dad0c8494e6b506a4fd508cf7fe9f6db"
+    },
+    {
+      "name": "7.json",
+      "sha256": "172629650a89ed4f6ccf3e560a73d21faff7da28ec4077d15e94cf46abc14296"
+    },
+    {
+      "name": "8.json",
+      "sha256": "6fc39b8992bebadc8e94b58645208e33a451ecd5f95e53a704fb36ac4c031f78"
+    },
+    {
+      "name": "9.json",
+      "sha256": "ada71959ab481e493b80d05fd5058217ccf06981007c9ada667740264ec4b0aa"
+    },
+    {
+      "name": "flowlens-session.json",
+      "sha256": "db493053bb69641cd7487f5f80a99a10a888c802a18ac7de9607eb4d5be30e99"
+    }
+  ],
+  "comparisons": {
+    "accuracy": {
+      "difference_agent_minus_text": 0.09999999999999998,
+      "p": 0.7063492063492064,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    },
+    "incorrect_rejection": {
+      "difference_agent_minus_text": 0.06666666666666665,
+      "p": 1.0,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    },
+    "correct_acceptance": {
+      "difference_agent_minus_text": -0.06666666666666665,
+      "p": 1.0,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    },
+    "confidence": {
+      "difference_agent_minus_text": 0.08333333333333348,
+      "p": 0.8888888888888888,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    },
+    "median_case_seconds": {
+      "difference_agent_minus_text": 45.833225,
+      "p": 0.1984126984126984,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    },
+    "raw_tlx": {
+      "difference_agent_minus_text": -5.083333333333332,
+      "p": 0.6428571428571429,
+      "method": "exact participant-label permutation",
+      "permutations": 126
+    }
+  },
+  "caveats": [
+    "Exploratory, small sample. Participant is the analysis unit.",
+    "Permutation assumes exchangeable group labels. Catch-up allocation and version imbalance may violate this.",
+    "P-values are unadjusted exploratory comparisons, not confirmation of hypotheses.",
+    "Rejecting incorrect advice need not produce a correct response.",
+    "Trail opening is voluntary and does not establish reading or causality.",
+    "Case time includes inactivity. Raw TLX is an adapted unweighted mean.",
+    "3 submissions do not report the required security coursework. Completion-based and coursework-restricted results are separate."
+  ],
+  "coursework_sensitivity": {
+    "rule": "Self-reported prior/current security coursework equals yes",
+    "n": 6,
+    "remaining_to_target": 18,
+    "groups": {
+      "text": {
+        "n": 5,
+        "accuracy": 0.5666666666666667
+      },
+      "agent": {
+        "n": 1,
+        "accuracy": 0.16666666666666666
+      }
+    },
+    "interpretation": "Descriptive sensitivity analysis. Very small or uneven groups cannot establish a condition effect."
+  },
+  "background": {
+    "text": {
+      "security_course": {
+        "yes": 5
+      },
+      "programming_experience": {
+        "1_to_3": 2,
+        "more_than_3": 3
+      }
+    },
+    "agent": {
+      "security_course": {
+        "no": 3,
+        "yes": 1
+      },
+      "programming_experience": {
+        "more_than_3": 2,
+        "1_to_3": 2
+      }
+    }
+  },
+  "trail_inspection": {
+    "trials": 24,
+    "opened_before_decision": 22,
+    "incorrect_trials": 12,
+    "incorrect_opened": 12,
+    "h3_testable": false,
+    "interpretation": "No uninspected incorrect-recommendation trials. H3 cannot be evaluated in these data."
+  },
+  "outcome_counts": {
+    "text": {
+      "trials": 30,
+      "correct": 17,
+      "incorrect_trials": 15,
+      "incorrect_rejected": 9,
+      "correct_recommendations": 15,
+      "correct_accepted": 11
+    },
+    "agent": {
+      "trials": 24,
+      "correct": 16,
+      "incorrect_trials": 12,
+      "incorrect_rejected": 8,
+      "correct_recommendations": 12,
+      "correct_accepted": 8
+    }
+  }
+}

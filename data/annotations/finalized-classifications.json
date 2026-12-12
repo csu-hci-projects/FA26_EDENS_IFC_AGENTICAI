@@ -1,0 +1,4462 @@
+{
+  "schema_version": "2.0",
+  "reference": {
+    "kind": "finalized_project_classification",
+    "dataset": "finalized-classifications.json",
+    "sha256": "ad9bb00f5009aa77b5c3c14444182d8009de862e9fb31b950d257067f19bbe54"
+  },
+  "fields": [
+    "language",
+    "domain",
+    "security_violation",
+    "flow_type",
+    "information_source",
+    "information_sink",
+    "vulnerability_class",
+    "ifc_relevant"
+  ],
+  "basis": {
+    "source_id": "pi-d4f04cbcc4c79d11",
+    "filename": "TierA_File1_kappa_set2_Annotated_v1_with_R20.xlsx",
+    "codebook": [
+      {
+        "category": "security_violation",
+        "code": "Confidentiality",
+        "description": "Protected information directly reaches an unauthorized recipient, storage location, or output. Code the violation that is directly described, not a later consequence."
+      },
+      {
+        "category": "security_violation",
+        "code": "Integrity",
+        "description": "Attacker-controlled or low-integrity input directly reaches trusted execution, data, state, a protected object, a protected action, or a browser context."
+      },
+      {
+        "category": "security_violation",
+        "code": "Both",
+        "description": "Both confidentiality and integrity violations are directly described as separate actions. Do not choose Both when one is only a later result of the other."
+      },
+      {
+        "category": "security_violation",
+        "code": "Unclear",
+        "description": "The direct security violation cannot be determined from the available information."
+      },
+      {
+        "category": "flow_type",
+        "code": "Explicit flow",
+        "description": "Data or attacker-controlled input moves directly to a sink through a described route, request, field, file, upload, object, or data path. Time-based blind SQL injection belongs here. Choose an Implicit flow value when an observable result reveals the information, rather than a described route carrying it."
+      },
+      {
+        "category": "flow_type",
+        "code": "Implicit flow, timing",
+        "description": "A secret or hidden state changes execution time in a way an observer can measure."
+      },
+      {
+        "category": "flow_type",
+        "code": "Implicit flow, termination",
+        "description": "Whether a program stops, keeps running, crashes, or reports an error reveals a secret or hidden state. A crash or error alone is not enough. The available information must connect the observed behavior to the secret."
+      },
+      {
+        "category": "flow_type",
+        "code": "Implicit flow, resource",
+        "description": "A secret or hidden state changes measurable cache use, memory use, power consumption, or use of another resource."
+      },
+      {
+        "category": "flow_type",
+        "code": "Implicit flow, response discrepancy or enumeration",
+        "description": "Different responses reveal users, records, objects, or other hidden state."
+      },
+      {
+        "category": "flow_type",
+        "code": "Implicit flow, type unclear",
+        "description": "A secret affects a branch, response, error, termination, output, or other observable program behavior. The description or references do not say which of these carries the information."
+      },
+      {
+        "category": "flow_type",
+        "code": "Mixed",
+        "description": "More than one flow type is described, with no single main one."
+      },
+      {
+        "category": "flow_type",
+        "code": "Unclear",
+        "description": "There is not enough detail to tell whether data moves directly or is revealed through behavior controlled by a secret."
+      },
+      {
+        "category": "information_source",
+        "code": "User input",
+        "description": "Sensitive or untrusted data comes from a named form field, profile field, settings screen, administrative field, or other user interface. If both the interface and request channel are described, choose the interface as the source and record the request channel as the secondary source in notes."
+      },
+      {
+        "category": "information_source",
+        "code": "File upload",
+        "description": "The sensitive or untrusted data originates from an uploaded file or archive."
+      },
+      {
+        "category": "information_source",
+        "code": "Environment/configuration",
+        "description": "The configuration item itself is the source, such as an environment variable, configuration file, feature flag, permission setting, or stored secret."
+      },
+      {
+        "category": "information_source",
+        "code": "HTTP/network request input",
+        "description": "Data arrives through a request, but not in the URL itself. This includes a POST or request body, header, cookie, API or AJAX call, or a named endpoint reached over the network. Choose URL Parameter when the value is in a query string or URL path segment. A file path alone does not show a network request."
+      },
+      {
+        "category": "information_source",
+        "code": "URL Parameter",
+        "description": "Data arrives in the URL itself, through a query string parameter or path segment, such as /edit-brand.php?bid=5 or a link sent to a victim. Choose this code only when the available information places the value in the URL. Use HTTP/network request input when the value arrives elsewhere in the request and is not shown in the URL."
+      },
+      {
+        "category": "information_source",
+        "code": "External API",
+        "description": "The data originates from an external service, third-party API, webhook, OAuth provider, or integration."
+      },
+      {
+        "category": "information_source",
+        "code": "Database read",
+        "description": "The protected data originates from a database query result or stored record."
+      },
+      {
+        "category": "information_source",
+        "code": "IPC (inter-process communication)",
+        "description": "The data originates from another process, service, component, queue, or message bus."
+      },
+      {
+        "category": "information_source",
+        "code": "Memory/process state",
+        "description": "The protected data originates from process memory, runtime state, session state, or application state."
+      },
+      {
+        "category": "information_source",
+        "code": "Other",
+        "description": "The source is known but does not fit a listed source code. Name it briefly in notes."
+      },
+      {
+        "category": "information_source",
+        "code": "Unknown",
+        "description": "The available information does not identify the source."
+      },
+      {
+        "category": "information_sink",
+        "code": "Log (logs/telemetry/metrics/traces)",
+        "description": "Protected data becomes visible in a log, metric, trace, telemetry stream, debug output, or monitoring output."
+      },
+      {
+        "category": "information_sink",
+        "code": "Network response/request",
+        "description": "Protected data reaches an unauthorized network recipient, or untrusted data reaches a trusted network action or destination."
+      },
+      {
+        "category": "information_sink",
+        "code": "Rendered page output (HTML/DOM)",
+        "description": "Untrusted content reaches browser-rendered HTML, DOM, UI output, or page generation, or protected data becomes visible there."
+      },
+      {
+        "category": "information_sink",
+        "code": "Browser/client-side storage",
+        "description": "Data reaches localStorage, sessionStorage, cookies, browser cache, or another client-side storage location."
+      },
+      {
+        "category": "information_sink",
+        "code": "Error messages/stack traces",
+        "description": "Protected data becomes visible through error output, stack traces, exception text, or diagnostic messages."
+      },
+      {
+        "category": "information_sink",
+        "code": "Database/storage",
+        "description": "Untrusted data reaches an SQL interpreter, a direct database operation, a data record, or another persistent data store."
+      },
+      {
+        "category": "information_sink",
+        "code": "File system/storage",
+        "description": "Data reaches a file read, write, delete, traversal, upload, extraction, or filesystem placement operation."
+      },
+      {
+        "category": "information_sink",
+        "code": "IPC/message bus",
+        "description": "Data reaches a receiving process, component, service, queue, or message-bus endpoint across a trust boundary."
+      },
+      {
+        "category": "information_sink",
+        "code": "OS/command interpreter",
+        "description": "Attacker-controlled input reaches an operating-system shell, command processor, or OS command interpreter."
+      },
+      {
+        "category": "information_sink",
+        "code": "Command execution/privileged API calls",
+        "description": "Attacker-controlled input reaches code execution, a runtime interpreter, or a privileged API call not better coded as OS/command interpreter."
+      },
+      {
+        "category": "information_sink",
+        "code": "Application state/settings",
+        "description": "Untrusted input reaches a protected application setting, option, account state, session state, or authorization state. Use this code even when those values are stored in a database."
+      },
+      {
+        "category": "information_sink",
+        "code": "Other",
+        "description": "The sink is known but does not fit a listed sink code. Name it briefly in notes."
+      },
+      {
+        "category": "information_sink",
+        "code": "Unknown",
+        "description": "The available information does not identify the sink."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Explicit data leak/exposure",
+        "description": "Protected data is exposed through output, publication, configuration, or unintended visibility. Use Unauthorized read/access when an access-control failure is what permits a principal to retrieve the data. Use this code when no access-governing control is identified as having failed."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Unauthorized read/access",
+        "description": "An access-control failure permits a principal to retrieve, read, view, download, export, or otherwise access protected data. A named access-governing permission, role, authorization check, or field or object selection restriction that fails to prevent access is an access-control failure."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Unauthorized write/modify/delete",
+        "description": "An unauthorized actor directly creates, changes, overwrites, deletes, or performs a protected action."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "XSS (Cross-Site Scripting)",
+        "description": "Attacker-controlled script, HTML, or code reaches a trusted browser or page context."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "SQL Injection",
+        "description": "Attacker-controlled input reaches an SQL interpreter, query, or database command."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Command/Code Injection",
+        "description": "Attacker-controlled input reaches a shell, command interpreter, eval or code interpreter, or trusted execution context."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "CSRF (Cross-Site Request Forgery)",
+        "description": "A forged request reaches a protected action or state change in a trusted user or administrator context."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "SSRF (Server-Side Request Forgery)",
+        "description": "Attacker-controlled request data causes a server to send requests to internal, metadata, file, or other protected destinations."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Other injection",
+        "description": "Another named injection mechanism is present, such as argument, CSV, CRLF, XXE, deserialization, LDAP, or template injection."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Path/file boundary violation",
+        "description": "Attacker-controlled input crosses a file or path boundary, causing unauthorized read, write, delete, traversal, upload, extraction, or placement. Use this code when the available information names a file or path boundary crossing as the mechanism, even when the outcome is unauthorized read or write. Use Unauthorized read/access or Unauthorized write/modify/delete when no boundary-crossing mechanism is named."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Cross-user/object access",
+        "description": "An actor reaches another user's object, file, message, token, record, media, or protected resource. Use this code when the available information names reaching another actor's object as the mechanism, even when the outcome is unauthorized read or write. Use Unauthorized read/access or Unauthorized write/modify/delete when no such mechanism is named."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Side channel",
+        "description": "Protected information is revealed through timing, termination, resource use, cache behavior, response discrepancy, or another observable behavior."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Sandbox escape / privilege-boundary escape",
+        "description": "A sandboxed or lower-privileged context reaches a more trusted execution or privilege boundary."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Weak credential storage",
+        "description": "Passwords, tokens, hashes, or secrets are stored in a form that exposes or weakens them."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Cache/state poisoning",
+        "description": "Attacker-controlled input corrupts a cache, application state, or stored configuration used by later users or requests."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Search path / insecure loading",
+        "description": "A privileged process loads or executes an attacker-placed file through an uncontrolled search path or insecure loading order."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Incorrect permission / policy assignment",
+        "description": "An incorrect or overly broad permission, role, default policy, filesystem permission, or authorization label grants access that should be denied. Also use this code when the available information cannot distinguish that from a missing authorization check. A clearly missing check keeps its normal vulnerability class."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Other",
+        "description": "The mechanism is identified but does not fit a listed class. Name it briefly in notes."
+      },
+      {
+        "category": "vulnerability_class",
+        "code": "Unknown",
+        "description": "The mechanism cannot be determined from the available information."
+      },
+      {
+        "category": "language",
+        "code": "TypeScript",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies TypeScript."
+      },
+      {
+        "category": "language",
+        "code": "JavaScript",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies JavaScript."
+      },
+      {
+        "category": "language",
+        "code": "Rust",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Rust."
+      },
+      {
+        "category": "language",
+        "code": "Python",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Python."
+      },
+      {
+        "category": "language",
+        "code": "Java",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Java."
+      },
+      {
+        "category": "language",
+        "code": "Go",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Go."
+      },
+      {
+        "category": "language",
+        "code": "C/C++",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies C or C++."
+      },
+      {
+        "category": "language",
+        "code": "PHP",
+        "description": "Use only when a vulnerable .php file or a reference for that CVE identifies PHP."
+      },
+      {
+        "category": "language",
+        "code": "Other",
+        "description": "A named vulnerable source file or a reference for that CVE identifies an implementation language not listed here. Name it briefly in notes."
+      },
+      {
+        "category": "language",
+        "code": "Unknown",
+        "description": "The available information does not identify the vulnerable component's implementation language. Do not infer it from the product, platform, vendor, package ecosystem, or attack payload."
+      },
+      {
+        "category": "domain",
+        "code": "web_app",
+        "description": "Affected software is a web application, website, CMS, web plugin, administrative panel, or web-based product."
+      },
+      {
+        "category": "domain",
+        "code": "Node.js service/package",
+        "description": "Affected software is a Node.js service, backend component, or npm package. Use web_app when the available information supports only a general web application."
+      },
+      {
+        "category": "domain",
+        "code": "Cross-platform desktop (Electron)",
+        "description": "Affected software is an Electron-based desktop application."
+      },
+      {
+        "category": "domain",
+        "code": "Mobile/React Native",
+        "description": "Affected software is a mobile application, mobile platform component, or React Native project."
+      },
+      {
+        "category": "domain",
+        "code": "OS/System Programming",
+        "description": "Affected software is a kernel module, operating-system component, driver, firmware subsystem, or low-level systems library."
+      },
+      {
+        "category": "domain",
+        "code": "Authentication/Identity",
+        "description": "Affected software is an authentication, identity, authorization, credential, or session-management product."
+      },
+      {
+        "category": "domain",
+        "code": "Infrastructure/web server",
+        "description": "Affected software is infrastructure tooling such as a web server, reverse proxy, container runtime, CI/CD system, or deployment platform."
+      },
+      {
+        "category": "domain",
+        "code": "Crypto/security library",
+        "description": "Affected software is a cryptographic or security library."
+      },
+      {
+        "category": "domain",
+        "code": "IoT/smart devices",
+        "description": "Affected software runs on an embedded device, router, appliance, industrial controller, or IoT platform."
+      },
+      {
+        "category": "domain",
+        "code": "Data Pipeline/ML Pipeline",
+        "description": "Affected software is a data-processing platform, data pipeline, machine-learning pipeline, or ML framework."
+      },
+      {
+        "category": "domain",
+        "code": "Developer tooling",
+        "description": "Affected software is a developer tool such as an IDE component, build system, package manager, or version-control client."
+      },
+      {
+        "category": "domain",
+        "code": "Browser/runtime",
+        "description": "Affected software is a browser, browser engine component, extension runtime, or browser-internal component."
+      },
+      {
+        "category": "domain",
+        "code": "Other",
+        "description": "The affected domain is known but does not fit a listed domain code. Name it briefly in notes."
+      },
+      {
+        "category": "domain",
+        "code": "Unknown",
+        "description": "The affected domain cannot be determined from the available information."
+      },
+      {
+        "category": "ifc_relevant",
+        "code": "IFC",
+        "description": "The available information identifies an information source, a check that is missing or fails, and a sink reached as a result."
+      },
+      {
+        "category": "ifc_relevant",
+        "code": "NOT IFC",
+        "description": "At least one of the three items is absent or cannot be identified from the available information."
+      },
+      {
+        "category": "notes",
+        "code": "Free text",
+        "description": "Explain uncertainty, unusual choices, and why a case is NOT IFC. For details taken from a reference, include the link and what it confirms. Put secondary values first, using these labels:\nsecondary_information_source = <a value from the information_source list>\nsecondary_information_sink = <a value from the information_sink list>\nOnly add a secondary value when the description or references identify it."
+      }
+    ],
+    "changes_filename": "changes.docx",
+    "changes_sha256": "a75ca0e116d1984ee626622b13e3e0a95b8deda1dc3cf2987b03b49b065d865e",
+    "rule": "Project corrected is the finalized classification ground truth: PI main Cases plus the explicit changes table. Cohen kappa compares Reese to Project corrected. Raw source agreement is retained separately. Random 20 calibration cases are excluded. Revised notes are not included in the changes document."
+  },
+  "records": [
+    {
+      "cve_id": "CVE-2011-10035",
+      "project_name": "nagios/nagios_xi",
+      "raw_description": "Nagios XI versions prior to 2011R1.9 contain privilege escalation vulnerabilities in the scripts that install or update system crontab entries. Due to time-of-check/time-of-use race conditions and missing synchronization or final-path validation, a local low-privileged user could manipulate filesystem state during crontab installation to influence the files or commands executed with elevated privileges, resulting in execution with higher privileges.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Other",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2011-10035",
+          "case_id": "100",
+          "field": "vulnerability_class",
+          "sheet": "Cases",
+          "row": 102,
+          "old": "Search path / insecure loading",
+          "new": "Other",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 102
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 102
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2016-15051",
+      "project_name": "nagios/nagios_xi",
+      "raw_description": "Nagios XI versions prior to 5.2.4 are vulnerable to cross-site scripting (XSS) via the Reports interface through values from the startdate and enddate fields. Insufficient validation or escaping of user-supplied input may allow an attacker to inject and execute arbitrary script in the context of a victim's browser.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 101
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 101
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2019-8900",
+      "project_name": "apple/securerom",
+      "raw_description": "A vulnerability in the SecureROM of some Apple devices can be exploited by an unauthenticated local attacker to execute arbitrary code upon booting those devices. This vulnerability allows arbitrary code to be executed on the device. Exploiting the vulnerability requires physical access to the device: the device must be plugged in to a computer upon booting, and it must be put into Device Firmware Update (DFU) mode. The exploit is not persistent; rebooting the device overrides any changes to the device's software that were made during an exploited session on the device. Additionally, unless an attacker has access to the device's unlock PIN or fingerprint, an attacker cannot gain access to information protected by Apple's Secure Enclave or Touch ID features.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 93
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 93
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-0852",
+      "project_name": "dev4press/coreactivity",
+      "raw_description": "The coreActivity: Activity Logging for WordPress plugin before 1.8.1 does not escape some request data when outputting it back in the admin dashboard, allowing unauthenticated users to perform Stored XSS attack against high privilege users such as admin",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 24
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 24
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-10628",
+      "project_name": "ays-pro/quiz_maker",
+      "raw_description": "The Quiz Maker Business, Developer, and Agency plugins for WordPress is vulnerable to SQL Injection via the ‘id’ parameter in all versions up to, and including, 8.8.0 (Business), up to, and including, 21.8.0 (Developer), and up to, and including, 31.8.0 (Agency) due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. NOTE: The three variations of this software (Business, Developer, and Agency) share the same plugin slug, so you may get an alert even if you are running the latest version of any of the pieces of software. In these cases it is safe to dismiss the notice once you've confirmed your site is on a patched version of the applicable software.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2024-10628",
+          "case_id": "24",
+          "field": "language",
+          "sheet": "Cases",
+          "row": 26,
+          "old": "Unknown",
+          "new": "PHP",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 26
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-10677",
+      "project_name": "bluetrait/blue_trait_event_viewer",
+      "raw_description": "The BTEV WordPress plugin through 2.0.2 does not have CSRF check in place when updating its settings, which could allow attackers to make a logged in admin change them via a CSRF attack",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 59
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 59
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-1211",
+      "project_name": "gitlab/gitlab",
+      "raw_description": "An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 prior to 16.9.7, starting from 16.10 prior to 16.10.5, and starting from 16.11 prior to 16.11.2 in which cross-site request forgery may have been possible on GitLab instances configured to use JWT as an OmniAuth provider.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 44
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-12119",
+      "project_name": "fooplugins/foogallery",
+      "raw_description": "The FooGallery – Responsive Photo Gallery, Image Viewer, Justified, Masonry & Carousel plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the default_gallery_title_size parameter in all versions up to, and including, 2.4.29 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with granted gallery and album creator roles, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 20
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 20
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-12301",
+      "project_name": "joomlaserviceprovider/jsp_store_locator",
+      "raw_description": "The JSP Store Locator WordPress plugin through 1.0 does not have CSRF checks in some places, which could allow attackers to make logged in users perform unwanted actions via CSRF attacks.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 60
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 60
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-12717",
+      "project_name": "aklamator/infeed",
+      "raw_description": "The Aklamator INfeed WordPress plugin through 2.0.0 does not sanitise and escape some of its settings, which could allow high privilege users such as admin to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setup).",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 23
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 23
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-13373",
+      "project_name": "themeforest",
+      "raw_description": "The Exertio Framework plugin for WordPress is vulnerable to privilege escalation via account takeover in all versions up to, and including, 1.3.1. This is due to the plugin not properly validating a user's identity prior to updating their password through the fl_forgot_pass_new() function. This makes it possible for unauthenticated attackers to change arbitrary user's passwords, including administrators, and leverage that to gain access to their account.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Cross-user/object access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2024-13373",
+          "case_id": "111",
+          "field": "vulnerability_class",
+          "sheet": "Cases",
+          "row": 113,
+          "old": "Unauthorized write/modify/delete",
+          "new": "Cross-user/object access",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 113
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 113
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-13682",
+      "project_name": "wpswings/wallet_system_for_woocommerce",
+      "raw_description": "The Wallet System for WooCommerce – Wallet, Wallet Cashback, Refunds, Partial Payment, Wallet Restriction plugin for WordPress is vulnerable to Cross-Site Request Forgery in all versions up to, and including, 2.6.2. This is due to missing or incorrect nonce validation in class-wallet-user-table.php. This makes it possible for unauthenticated attackers to modify wallet balances via a forged request granted they can trick a site administrator into performing an action such as clicking on a link.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 82
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 82
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-13931",
+      "project_name": "search",
+      "raw_description": "Relative Path Traversal vulnerabilities in ASPECT allow access to file resources if session administrator credentials become compromised.\nThis issue affects ASPECT-Enterprise: through 3.08.03; NEXUS Series: through 3.08.03; MATRIX Series: through 3.08.03.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Confidentiality",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 40
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 40
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-39785",
+      "project_name": "wavlink/wl-wn533a8_firmware",
+      "raw_description": "Multiple command execution vulnerabilities exist in the nas.cgi add_dir() functionality of Wavlink AC3000 M33A8.V5030.210505. A specially crafted HTTP request can lead to arbitrary command execution. An attacker can make an authenticated HTTP request to trigger these vulnerabilities.A command injection vulnerability exists in the adddir_name POST parameter.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 53
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 53
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-47055",
+      "project_name": "acquia/mautic",
+      "raw_description": "SummaryThis advisory addresses a security vulnerability in Mautic related to the segment cloning functionality. This vulnerability allows any authenticated user to clone segments without proper authorization checks.\n\nInsecure Direct Object Reference (IDOR) / Missing Authorization: A missing authorization vulnerability exists in the cloneAction of the segment management. This allows an authenticated user to bypass intended permission restrictions and clone segments even if they lack the necessary permissions to create new ones.\n\nMitigationUpdate Mautic to a version that implements proper authorization checks for the cloneAction within the ListController.php. Ensure that users attempting to clone segments possess the appropriate creation permissions.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "Unauthorized write/modify/delete",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 88
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 88
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-48818",
+      "project_name": "packetstorm",
+      "raw_description": "An issue in IIT Bombay, Mumbai, India Bodhitree of cs101 version allows a remote attacker to execute arbitrary code.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 100
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 100
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-49825",
+      "project_name": "ibm/robotic_process_automation",
+      "raw_description": "IBM Robotic Process Automation and Robotic Process Automation for Cloud Pak 21.0.0 through 21.0.7.20 and 23.0.0 through 23.0.20 does not invalidate session after a logout which could allow an authenticated user to impersonate another user on the system.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Memory/process state",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Cross-user/object access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 36
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 36
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-51944",
+      "project_name": "esri/arcgis_server",
+      "raw_description": "There is a stored Cross-site Scripting vulnerability in ArcGIS Server for versions 11.3 and below that may allow a remote, authenticated attacker to create a stored crafted link which when clicked could potentially execute arbitrary JavaScript code in the victim’s browser.  The privileges required to execute this attack are high, requiring publisher capabilities.  The impact is low to both confidentiality and integrity while having no impact to availability.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 89
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 89
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-55060",
+      "project_name": "rafed-system/rafed_cms_website",
+      "raw_description": "A cross-site scripting (XSS) vulnerability in the component index.php of Rafed CMS Website v1.44 allows attackers to execute arbitrary web scripts or HTML via a crafted payload.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2024-55060",
+          "case_id": "97",
+          "field": "flow_type",
+          "sheet": "Cases",
+          "row": 99,
+          "old": "Unclear",
+          "new": "Explicit flow",
+          "status": "applied"
+        },
+        {
+          "cve_id": "CVE-2024-55060",
+          "case_id": "97",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 99,
+          "old": "Unknown",
+          "new": "URL Parameter",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 99
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 99
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-57249",
+      "project_name": "gleamtech/filevista",
+      "raw_description": "Incorrect Access Control in the Preview Function of Gleamtech FileVista 9.2.0.0 allows remote attackers to gain unauthorized access via exploiting a vulnerability in access control mechanisms by removing authentication-related HTTP headers, such as the Cookie header, in the request. This bypasses the authentication process and grants attackers access to sensitive image files without proper login credentials.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Other",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Unauthorized read/access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 121
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 121
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-57777",
+      "project_name": "lanproxy_project/lanproxy",
+      "raw_description": "Directory Traversal vulnerability in Ianproxy v.0.1 and before allows a remote attacker to obtain sensitive information",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2024-57777",
+          "case_id": "61",
+          "field": "flow_type",
+          "sheet": "Cases",
+          "row": 63,
+          "old": "Unclear",
+          "new": "Explicit flow",
+          "status": "applied"
+        },
+        {
+          "cve_id": "CVE-2024-57777",
+          "case_id": "61",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 63,
+          "old": "Unknown",
+          "new": "URL Parameter",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 63
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 63
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2024-58267",
+      "project_name": "rancher/rancher",
+      "raw_description": "A vulnerability has been identified within Rancher Manager whereby the SAML authentication from the Rancher CLI  tool is vulnerable to phishing attacks. The custom authentication protocol for SAML-based providers can be abused to steal Rancher’s authentication tokens.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Memory/process state",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 72
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 72
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-0171",
+      "project_name": "code-projects/chat_system",
+      "raw_description": "A vulnerability, which was classified as critical, was found in code-projects Chat System 1.0. Affected is an unknown function of the file /admin/deleteuser.php. The manipulation of the argument id leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 117
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 117
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-0698",
+      "project_name": "joeybling/bootplus",
+      "raw_description": "A vulnerability was found in JoeyBling bootplus up to 247d5f6c209be1a5cf10cd0fa18e1d8cc63cf55d. It has been classified as critical. Affected is an unknown function of the file /admin/sys/menu/list. The manipulation of the argument sort/order leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used. Continious delivery with rolling releases is used by this product. Therefore, no version details of affected nor updated releases are available.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 118
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 118
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-0710",
+      "project_name": "campcodes/school_management_software",
+      "raw_description": "A vulnerability classified as problematic has been found in CampCodes School Management Software 1.0. Affected is an unknown function of the file /notice-list of the component Notice Board Page. The manipulation of the argument Notice leads to cross site scripting. It is possible to launch the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 34
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 34
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-10303",
+      "project_name": "plugins",
+      "raw_description": "The Library Management System plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the owt7_library_management_ajax_handler() function in all versions up to, and including, 3.1. This makes it possible for authenticated attackers, with Subscriber-level access and above, to update and manipulate several of the plugin's settings and features.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Unauthorized write/modify/delete",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 15
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-10440",
+      "project_name": "2664521593/mycve",
+      "raw_description": "A vulnerability has been found in D-Link DI-8100, DI-8100G, DI-8200, DI-8200G, DI-8003 and DI-8003G 16.07.26A1/17.12.20A1/19.12.10A1. Affected by this vulnerability is the function sub_4621DC of the file usb_paswd.asp of the component jhttpd. The manipulation of the argument hname leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 32
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 32
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-1068",
+      "project_name": "esri/arcgis_allsource",
+      "raw_description": "There is an untrusted search path vulnerability in Esri ArcGIS AllSource 1.2 and 1.3 that may allow a low privileged attacker with write privileges to the local file system to introduce a malicious executable to the filesystem. When the victim performs a specific action using ArcGIS AllSource, the file could execute and run malicious commands under the context of the victim. This issue is corrected in ArcGIS AllSource 1.2.1 and 1.3.1.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Other",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Other",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Search path / insecure loading",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 90
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 90
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-10788",
+      "project_name": "fabian/online_hotel_reservation_system",
+      "raw_description": "A vulnerability was determined in SourceCodester Online Hotel Reservation System 1.0. The affected element is an unknown function of the file deleteroominventory.php. Executing manipulation of the argument ID can lead to sql injection. The attack may be launched remotely. The exploit has been publicly disclosed and may be utilized.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-10788",
+          "case_id": "19",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 21,
+          "old": "HTTP/network request input",
+          "new": "URL Parameter",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 21
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 21
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-11102",
+      "project_name": "campcodes/online_learning_management_system",
+      "raw_description": "A weakness has been identified in Campcodes Online Learning Management System 1.0. Affected is an unknown function of the file /admin/edit_content.php. Executing manipulation of the argument Title can lead to sql injection. The attack can be launched remotely. The exploit has been made available to the public and could be exploited.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 105
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 105
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-11532",
+      "project_name": "wordpress",
+      "raw_description": "The Wisly plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 1.0.0 due to missing validation on the 'wishlist_id' user controlled key. This makes it possible for unauthenticated attackers to remove and add items to other user's wishlists.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "Cross-user/object access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 87
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 87
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-11634",
+      "project_name": "furbo/furbo_mini_firmware",
+      "raw_description": "A security flaw has been discovered in Tomofun Furbo 360 and Furbo Mini. This affects an unknown part of the component UART Interface. The manipulation results in information disclosure. An attack on the physical device is feasible. The exploit has been released to the public and may be exploited. The firmware versions determined to be affected are Furbo 360 up to FB0035_FW_036 and Furbo Mini up to MC0020_FW_074. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Confidentiality",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 28
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 28
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-12955",
+      "project_name": "plugins",
+      "raw_description": "The Live sales notification for WooCommerce plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 2.3.39. This is due to the \"getOrders\" function lacking proper authorization and capability checks when the plugin is configured to display recent order information. This makes it possible for unauthenticated attackers to extract sensitive customer information including buyer first names, city, state, country, purchase time and date, and product details.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Database read",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Unauthorized read/access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 42
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-13342",
+      "project_name": "plugins",
+      "raw_description": "The Frontend Admin by DynamiApps plugin for WordPress is vulnerable to unauthorized modification of arbitrary WordPress options in all versions up to, and including, 3.28.20. This is due to insufficient capability checks and input validation in the ActionOptions::run() save handler. This makes it possible for unauthenticated attackers to modify critical WordPress options such as users_can_register, default_role, and admin_email via submitting crafted form data to public frontend forms.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Unauthorized write/modify/delete",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 16
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 16
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-13495",
+      "project_name": "plugins",
+      "raw_description": "The FluentCart plugin for WordPress is vulnerable to SQL Injection via the 'groupKey' parameter in all versions up to, and including, 1.3.1. This is due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with Administrator-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 25
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 25
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-13703",
+      "project_name": "success",
+      "raw_description": "VIPRE Advanced Security Incorrect Permission Assignment Local Privilege Escalation Vulnerability. This vulnerability allows local attackers to escalate privileges on affected installations of VIPRE Advanced Security for PC. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability.\n\nThe specific flaw exists within the product installer. The issue results from incorrect permissions on a folder. An attacker can leverage this vulnerability to escalate privileges and execute arbitrary code in the context of SYSTEM. Was ZDI-CAN-27147.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Environment/configuration",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Incorrect permission / policy assignment",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 111
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 111
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-14437",
+      "project_name": "plugins",
+      "raw_description": "The Hummingbird Performance plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.18.0 via the 'request' function. This makes it possible for unauthenticated attackers to extract sensitive data including Cloudflare API credentials.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 41
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 41
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-14588",
+      "project_name": "angeljudesuarez/student_management_system",
+      "raw_description": "A security flaw has been discovered in itsourcecode Student Management System 1.0. This vulnerability affects unknown code of the file /update_program.php. Performing manipulation of the argument ID results in sql injection. The attack is possible to be carried out remotely. The exploit has been released to the public and may be exploited.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 75
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 75
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-15204",
+      "project_name": "sohu/cachecloud",
+      "raw_description": "A vulnerability was determined in SohuTV CacheCloud up to 3.2.0. Affected is the function doQuartzList of the file src/main/java/com/sohu/cache/web/controller/QuartzManageController.java. Executing manipulation can lead to cross site scripting. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet.",
+      "classification_ground_truth": {
+        "language": "Java",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-15204",
+          "case_id": "20",
+          "field": "flow_type",
+          "sheet": "Cases",
+          "row": 22,
+          "old": "Unclear",
+          "new": "Explicit flow",
+          "status": "applied"
+        },
+        {
+          "cve_id": "CVE-2025-15204",
+          "case_id": "20",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 22,
+          "old": "Unknown",
+          "new": "HTTP/network request input",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 22
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 22
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-15374",
+      "project_name": "eyoucms/eyoucms",
+      "raw_description": "A vulnerability was detected in EyouCMS up to 1.7.7. The affected element is an unknown function of the file application/home/model/Ask.php of the component Ask Module. Performing a manipulation of the argument content results in cross site scripting. The attack can be initiated remotely. The exploit is now public and may be used. The vendor is \"[a]cknowledging the existence of the vulnerability, we have completed the fix and will release a new version, v1.7.8\".",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 76
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 76
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-20267",
+      "project_name": "cisco/identity_services_engine",
+      "raw_description": "A vulnerability in the web-based management interface of Cisco Identity Services Engine (ISE) could allow an authenticated, remote attacker to conduct cross-site scripting (XSS) attacks against a user of the interface.\n\nThis vulnerability is due to insufficient validation of user-supplied input by the web-based management interface of an affected system. An attacker could exploit this vulnerability by injecting malicious code into specific pages of the interface. A successful exploit could allow the attacker to execute arbitrary script code in the context of the affected interface or access sensitive, browser-based information. To exploit this vulnerability, the attacker must have valid administrative credentials.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Authentication/Identity",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 109
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 109
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-20664",
+      "project_name": "mediatek/software_development_kit",
+      "raw_description": "In wlan AP driver, there is a possible information disclosure due to an uncaught exception. This could lead to remote (proximal/adjacent) information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation. Patch ID: WCNCR00406217; Issue ID: MSV-2773.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Confidentiality",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 120
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 120
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-2109",
+      "project_name": "wpcompress/wp_compress",
+      "raw_description": "The WP Compress – Instant Performance & Speed Optimization plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.30.15 via the init() function. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query information from internal services.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 8
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-21296",
+      "project_name": "microsoft/windows_10_1507",
+      "raw_description": "BranchCache Remote Code Execution Vulnerability",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 37
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 37
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-22414",
+      "project_name": "google/android",
+      "raw_description": "In FrpBypassAlertActivity of FrpBypassAlertActivity.java, there is a possible way to bypass FRP due to a missing permission check. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",
+      "classification_ground_truth": {
+        "language": "Java",
+        "domain": "Mobile/React Native",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Sandbox escape / privilege-boundary escape",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 119
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 119
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-22522",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Roya Khosravi SingSong allows Stored XSS.This issue affects SingSong: from n/a through 1.2.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 55
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 55
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-23261",
+      "project_name": "nvidia",
+      "raw_description": "NVIDIA Cumulus Linux and NVOS products contain a vulnerability, where hashed user passwords are not properly suppressed in log files, potentially disclosing information to unauthorized users.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 98
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 98
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-23298",
+      "project_name": "nvidia",
+      "raw_description": "NVIDIA Merlin Transformers4Rec for all platforms contains a vulnerability in a python dependency, where an attacker could cause a code injection issue. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, information disclosure, and data tampering.",
+      "classification_ground_truth": {
+        "language": "Python",
+        "domain": "Data Pipeline/ML Pipeline",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 97
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 97
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-23383",
+      "project_name": "dell/unity_operating_environment",
+      "raw_description": "Dell Unity, version(s) 5.4 and prior, contain(s) an Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability. A low privileged attacker with local access could potentially exploit this vulnerability, leading to Command execution and Elevation of privileges.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 61
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 61
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-23876",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jens Remus WP krpano allows Stored XSS.This issue affects WP krpano: from n/a through 1.2.1.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 13
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 13
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-24400",
+      "project_name": "jenkins/eiffel_broadcaster",
+      "raw_description": "Jenkins Eiffel Broadcaster Plugin 2.8.0 through 2.10.2 (both inclusive) uses the credential ID as the cache key during signing operations, allowing attackers able to create a credential with the same ID as a legitimate one in a different credentials store to sign an event published to RabbitMQ with the legitimate credentials.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Cache/state poisoning",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 66
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 66
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-24415",
+      "project_name": "adobe/commerce",
+      "raw_description": "Adobe Commerce versions 2.4.8-beta1, 2.4.7-p3, 2.4.6-p8, 2.4.5-p10, 2.4.4-p11 and earlier are affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low-privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim’s browser when they browse to the page containing the vulnerable field. A successful attacker can abuse this to achieve session takeover, increasing the confidentiality and integrity impact as high.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 12
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 12
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-24457",
+      "project_name": "jetbrains/youtrack",
+      "raw_description": "In JetBrains YouTrack before 2024.3.55417 permanent tokens could be exposed in logs",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 6
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-25242",
+      "project_name": "me",
+      "raw_description": "SAP NetWeaver Application Server ABAP allows malicious scripts to be executed in the application, potentially leading to a Cross-Site Scripting (XSS) vulnerability. This has no impact on the availability of the application, but it can have some minor impact on its confidentiality and integrity.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 85
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 85
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-27018",
+      "project_name": "apache/apache-airflow-providers-mysql",
+      "raw_description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Apache Airflow MySQL Provider.\n\nWhen user triggered a DAG with dump_sql or load_sql functions they could pass a table parameter from a UI, that could cause SQL injection by running SQL that was not intended.\nIt could lead to data corruption, modification and others.\nThis issue affects Apache Airflow MySQL Provider: before 6.2.0.\n\nUsers are recommended to upgrade to version 6.2.0, which fixes the issue.",
+      "classification_ground_truth": {
+        "language": "Python",
+        "domain": "Data Pipeline/ML Pipeline",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-27018",
+          "case_id": "102",
+          "field": "language",
+          "sheet": "Cases",
+          "row": 104,
+          "old": "Unknown",
+          "new": "Python",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 104
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-27461",
+      "project_name": "endress/meac300-fnade4_firmware",
+      "raw_description": "During startup, the device automatically logs in the EPC2 Windows user without requesting a password.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 94
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 94
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-27495",
+      "project_name": "siemens/telecontrol_server_basic",
+      "raw_description": "A vulnerability has been identified in TeleControl Server Basic (All versions < V3.1.2.2). The affected application is vulnerable to SQL injection through the internally used 'CreateTrace' method. This could allow an unauthenticated remote attacker to bypass authorization controls, to read from and write to the application's database and execute code with \"NT AUTHORITY\\NetworkService\" permissions. A successful attack requires the attacker to be able to access port 8000 on a system where a vulnerable version of the affected application is executed on. (ZDI-CAN-25911)",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 70
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 70
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-2793",
+      "project_name": "ibm/sterling_b2b_integrator",
+      "raw_description": "IBM Sterling B2B Integrator 6.0.0.0 through 6.1.2.6, 6.2.0.0 through 6.2.0.4, IBM Sterling File Gateway \n\n6.0.0.0 through 6.1.2.6, and 6.2.0.0 through 6.2.0.4\n\n\n\nis vulnerable to cross-site scripting. This vulnerability allows an authenticated user to embed arbitrary JavaScript code in the Web UI thus altering the intended functionality potentially leading to credentials disclosure within a trusted session.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 35
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 35
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-29316",
+      "project_name": "Donsat12/c9295859e6f7ce406b787ded72701ea4?short_path=0e57ef8",
+      "raw_description": "An issue in DataPatrol Screenshot watermark, printing watermark agent v.3.5.2.0 allows a physically proximate attacker to obtain sensitive information. NOTE: the Supplier disputes the Print Job Watermark Bypass claim because the watermark is added by hooking into the OS printing mechanism, and thus is not supposed to be visible when previewing a \"generated printout\" on screen. The Supplier disputes the Screenshot Watermark Bypass claim because the product's documentation explains the step of setting Developer Tools to Disallowed through AD Group Policy.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Confidentiality",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 64
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 64
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-2932",
+      "project_name": "example",
+      "raw_description": "The JKDEVKIT plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the 'font_upload_handler' function in all versions up to, and including, 1.9.4. This makes it possible for authenticated attackers, with Subscriber-level access and above, to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). If WooCommerce is enabled, attackers will need Contributor-level access and above.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 45
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 45
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-29987",
+      "project_name": "dell/powerprotect_data_domain",
+      "raw_description": "Dell PowerProtect Data Domain with Data Domain Operating System (DD OS) versions prior to 8.3.0.15 contain an Insufficient Granularity of Access Control vulnerability. An authenticated user from a trusted remote client could exploit this vulnerability to execute arbitrary commands with root privileges.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Environment/configuration",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Incorrect permission / policy assignment",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 62
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 62
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-30285",
+      "project_name": "adobe/coldfusion",
+      "raw_description": "ColdFusion versions 2023.12, 2021.18, 2025.0 and earlier are affected by a Deserialization of Untrusted Data vulnerability that could result in arbitrary code execution in the context of the current user. A high-privileged attacker could leverage this vulnerability to bypass security protections and execute code. Exploitation of this issue requires user interaction and scope is changed.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Other injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 91
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 91
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-30933",
+      "project_name": "patchstack",
+      "raw_description": "Unrestricted Upload of File with Dangerous Type vulnerability in LiquidThemes LogisticsHub allows Upload a Web Shell to a Web Server. This issue affects LogisticsHub: from n/a through 1.1.6.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 95
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 95
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-32148",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Daisycon Daisycon prijsvergelijkers allows SQL Injection. This issue affects Daisycon prijsvergelijkers: from n/a through 4.8.4.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 103
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 103
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-32822",
+      "project_name": "siemens/telecontrol_server_basic",
+      "raw_description": "A vulnerability has been identified in TeleControl Server Basic (All versions < V3.1.2.2). The affected application is vulnerable to SQL injection through the internally used 'DeleteProject' method. This could allow an authenticated remote attacker to bypass authorization controls, to read from and write to the application's database and execute code with \"NT AUTHORITY\\NetworkService\" permissions. A successful attack requires the attacker to be able to access port 8000 on a system where a vulnerable version of the affected application is executed on.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 69
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 69
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-3347",
+      "project_name": "code-projects/patient_record_management_system",
+      "raw_description": "A vulnerability classified as critical has been found in code-projects Patient Record Management System 1.0. This affects an unknown part of the file /dental_pending.php. The manipulation of the argument ID leads to sql injection. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-3347",
+          "case_id": "1",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 3,
+          "old": "HTTP/network request input",
+          "new": "URL Parameter",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 3
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 3
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-35010",
+      "project_name": "microhardcorp/ipn4gii-na2_firmware",
+      "raw_description": "Products that incorporate the Microhard BulletLTE-NA2 and IPn4Gii-NA2 are vulnerable to a post-authentication command injection issue in the AT+MNPINGTM command that can lead to privilege escalation. This is an instance of CWE-88, \"Improper Neutralization of Argument Delimiters in a Command ('Argument Injection'),\" and is estimated as a CVSS 7.1 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N). This issue has not been generally fixed at the time of this CVE record's first publishing.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Other injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 54
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 54
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-3515",
+      "project_name": "codedropz/drag_and_drop_multiple_file_upload_-_contact_form_7",
+      "raw_description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to insufficient file type validation in all versions up to, and including, 1.3.8.9. This makes it possible for unauthenticated attackers to bypass the plugin's blacklist and upload .phar or other dangerous file types on the affected site's server, which may make remote code execution possible on the servers that are configured to handle .phar files as executable PHP scripts, particularly in default Apache+mod_php configurations where the file extension is not strictly validated before being passed to the PHP interpreter.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 74
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 74
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-3832",
+      "project_name": "plugins",
+      "raw_description": "The FuseDesk plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the ‘successredirect’ parameter in all versions up to, and including, 6.7 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with Contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-3832",
+          "case_id": "17",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 19,
+          "old": "HTTP/network request input",
+          "new": "User input",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 19
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 19
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-3914",
+      "project_name": "aeropage/aeropage_sync_for_airtable",
+      "raw_description": "The Aeropage Sync for Airtable plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'aeropage_media_downloader' function in all versions up to, and including, 3.2.0. This makes it possible for authenticated attackers, with Subscriber-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 73
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 73
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-40696",
+      "project_name": "phpgurukul/online_fire_reporting_system",
+      "raw_description": "Stored Cross Site Scripting in Online Fire Reporting System v1.2 by PHPGurukul, that consists in a stored authenticated XSS due to the lack of propper validation of user inputs 'fullname', 'location' and 'message' parameters via POST at the endpoint '/ofrs/reporting.php'. This vulnerability could allow a remote user to send a specially crafted query to an authenticated user and steal its cookie session details.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 48
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 48
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-42987",
+      "project_name": "me",
+      "raw_description": "SAP Manage Processing Rules (For Bank Statement) allows an attacker with basic privileges to edit shared rules of any user by tampering the request parameter. Due to missing authorization check, the attacker can edit rules that should be restricted, compromising the integrity of the application.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Cross-user/object access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 86
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 86
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-43303",
+      "project_name": "apple/ipados",
+      "raw_description": "A logging issue was addressed with improved data redaction. This issue is fixed in visionOS 26, tvOS 26, iOS 26 and iPadOS 26, watchOS 26. An app may be able to access sensitive user data.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Unknown",
+        "information_sink": "Log (logs/telemetry/metrics/traces)",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 58
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 58
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-43479",
+      "project_name": "apple/macos",
+      "raw_description": "A permissions issue was addressed with additional restrictions. This issue is fixed in macOS Sequoia 15.7.2, macOS Tahoe 26.1, macOS Sonoma 14.8.2. An app may be able to access sensitive user data.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "OS/System Programming",
+        "security_violation": "Confidentiality",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Other",
+        "vulnerability_class": "Incorrect permission / policy assignment",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 57
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 57
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-43733",
+      "project_name": "liferay/digital_experience_platform",
+      "raw_description": "A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.3.132, and Liferay DXP 2025.Q1.0 through 2025.Q1.7 allows a remote authenticated attacker to inject JavaScript code via the content page's name field. This malicious payload is then reflected and executed within the user's browser when viewing the \"document View Usages\" page.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 84
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 84
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-43735",
+      "project_name": "liferay/digital_experience_platform",
+      "raw_description": "A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.131, and Liferay DXP 2024.Q4.0 through 2024.Q4.7, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.12 and 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the google_gadget.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 83
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 83
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-44954",
+      "project_name": "commscope/ruckus_smartzone_firmware",
+      "raw_description": "RUCKUS SmartZone (SZ) before 6.1.2p3 Refresh Build has a hardcoded SSH private key for a root-equivalent user account.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Weak credential storage",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 122
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 122
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-4503",
+      "project_name": "campcodes/sales_and_inventory_system",
+      "raw_description": "A vulnerability was found in Campcodes Sales and Inventory System 1.0 and classified as critical. This issue affects some unknown processing of the file /pages/customer_update.php. The manipulation of the argument ID leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 33
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 33
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-46841",
+      "project_name": "adobe/experience_manager",
+      "raw_description": "Adobe Experience Manager versions 6.5.22 and earlier are affected by a stored Cross-Site Scripting (XSS) vulnerability that could be abused by a low privileged attacker to inject malicious scripts into vulnerable form fields. Malicious JavaScript may be executed in a victim’s browser when they browse to the page containing the vulnerable field.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 11
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 11
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-48159",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LambertGroup Youtube Vimeo Video Player and Slider WP Plugin allows Reflected XSS. This issue affects Youtube Vimeo Video Player and Slider WP Plugin: from n/a through 3.8.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 14
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 14
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-49222",
+      "project_name": "mattermost/mattermost_server",
+      "raw_description": "Mattermost versions 10.8.x <= 10.8.3, 10.5.x <= 10.5.8, 9.11.x <= 9.11.17, 10.9.x <= 10.9.2, 10.10.x <= 10.10.0 fail to validate upload types in remote cluster upload sessions which allows a system admin to upload non-attachment file types via shared channels that could potentially be placed in arbitrary filesystem directories.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 115
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 115
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-49315",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in PersianScript Persian Woocommerce SMS allows SQL Injection. This issue affects Persian Woocommerce SMS: from n/a through 7.0.10.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 29
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 29
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-49373",
+      "project_name": "patchstack",
+      "raw_description": "Cross-Site Request Forgery (CSRF) vulnerability in Evergreen Content Poster Evergreen Content Poster evergreen-content-poster allows Cross Site Request Forgery.This issue affects Evergreen Content Poster: from n/a through <= 1.4.5.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 108
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 108
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-49575",
+      "project_name": "starcitizen.tools/citizen",
+      "raw_description": "Citizen is a MediaWiki skin that makes extensions part of the cohesive experience. Multiple system messages are inserted into the CommandPaletteFooter as raw HTML, allowing anybody who can edit those messages to insert arbitrary HTML into the DOM. This impacts wikis where a group has the `editinterface` but not the `editsitejs` user right. This vulnerability is fixed in 3.3.1.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 17
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-49714",
+      "project_name": "microsoft/python",
+      "raw_description": "Trust boundary violation in Visual Studio Code - Python extension allows an unauthorized attacker to execute code locally.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Developer tooling",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Sandbox escape / privilege-boundary escape",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 38
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 38
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-51951",
+      "project_name": "andisearch/andisearch",
+      "raw_description": "andisearch v0.5.249 was discovered to contain a cross-site scripting (XSS) vulnerability.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-51951",
+          "case_id": "77",
+          "field": "flow_type",
+          "sheet": "Cases",
+          "row": 79,
+          "old": "Unclear",
+          "new": "Explicit flow",
+          "status": "applied"
+        },
+        {
+          "cve_id": "CVE-2025-51951",
+          "case_id": "77",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 79,
+          "old": "Unknown",
+          "new": "User input",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 79
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 79
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-52035",
+      "project_name": "exe-system/notescms",
+      "raw_description": "A vulnerability in NotesCMS and specifically in the page /index.php?route=notes. The manipulation of the title of the service descriptions leads to a stored XSS vulnerability. The issue was confirmed to be present in the source code as of commit 7d821a0f028b0778b245b99ab3d3bff1ac10e2d3 (dated 2024-05-08) and was fixed in commit 95322c5121dbd7070f3bd54f2848079654a0a8ea (dated 2025-03-31). The attack can be launched remotely.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 18
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 18
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-52041",
+      "project_name": "frappe/erpnext",
+      "raw_description": "In Frappe ERPNext 15.57.5, the function get_stock_balance_for() at erpnext/stock/doctype/stock_reconciliation/stock_reconciliation.py is vulnerable to SQL Injection, which allows an attacker to extract all information from databases by injecting a SQL query into the inventory_dimensions_dict parameter.",
+      "classification_ground_truth": {
+        "language": "Python",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 9
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 9
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-52691",
+      "project_name": "smartertools/smartermail",
+      "raw_description": "Successful exploitation of the vulnerability could allow an unauthenticated attacker to upload arbitrary files to any location on the mail server, potentially enabling remote code execution.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 96
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 96
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-54078",
+      "project_name": "wegia/wegia",
+      "raw_description": "WeGIA is an open source web manager with a focus on the Portuguese language and charitable institutions. A Reflected Cross-Site Scripting (XSS) vulnerability was identified in versions prior to 3.4.6 in the `personalizacao_imagem.php` endpoint of the WeGIA application. This vulnerability allows attackers to inject malicious scripts in the `err` parameter. Version 3.4.6 fixes the issue.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-54078",
+          "case_id": "47",
+          "field": "information_source",
+          "sheet": "Cases",
+          "row": 49,
+          "old": "HTTP/network request input",
+          "new": "URL Parameter",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 49
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-55295",
+      "project_name": "StuffAnThings/qbit_manage",
+      "raw_description": "qBit Manage is a tool that helps manage tedious tasks in qBittorrent and automate them. A path traversal vulnerability exists in qbit_manage's web API that allows authenticated users to read arbitrary files from the server filesystem through the restore_config_from_backup endpoint. The vulnerability allows attackers to bypass directory restrictions and read arbitrary files from the server filesystem by manipulating the backup_id parameter with path traversal sequences (e.g., ../). This vulnerability is fixed in 4.5.4.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 39
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-5784",
+      "project_name": "phpgurukul/employee_record_management_system",
+      "raw_description": "A vulnerability has been found in PHPGurukul Employee Record Management System 1.3 and classified as critical. This vulnerability affects unknown code of the file /myexp.php. The manipulation of the argument emp3ctc leads to sql injection. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 47
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 47
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-58159",
+      "project_name": "wegia/wegia",
+      "raw_description": "WeGIA is a Web manager for charitable institutions. Prior to version 3.4.11, a remote code execution vulnerability was identified, caused by improper validation of uploaded files. The application allows an attacker to upload files with arbitrary filenames, including those with a .php extension. Because the uploaded file is written directly to disk without adequate sanitization or extension restrictions, a spreadsheet file followed by PHP code can be uploaded and executed on the server, leading to arbitrary code execution. This is due to insufficient mitigation of CVE-2025-22133. This issue has been patched in version 3.4.11.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [
+        {
+          "cve_id": "CVE-2025-58159",
+          "case_id": "48",
+          "field": "language",
+          "sheet": "Cases",
+          "row": 50,
+          "old": "Unknown",
+          "new": "PHP",
+          "status": "applied"
+        }
+      ],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 50
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-58656",
+      "project_name": "patchstack",
+      "raw_description": "Use of Hard-coded Credentials vulnerability in Risto Niinemets Estonian Shipping Methods for WooCommerce allows Retrieve Embedded Sensitive Data. This issue affects Estonian Shipping Methods for WooCommerce: from n/a through 1.7.2.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Weak credential storage",
+        "ifc_relevant": "NOT IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 30
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 30
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-59016",
+      "project_name": "typo3/typo3",
+      "raw_description": "Error messages containing sensitive information in the File Abstraction Layer in TYPO3 CMS versions 9.0.0-9.5.54, 10.0.0-10.4.53, 11.0.0-11.5.47, 12.0.0-12.4.36, and 13.0.0-13.4.17 allow backend users to disclose full file paths via failed low-level file-system operations.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Other",
+        "information_sink": "Error messages/stack traces",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 116
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 116
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-5933",
+      "project_name": "plugins",
+      "raw_description": "The RD Contacto plugin for WordPress is vulnerable to Cross-Site Request Forgery in all versions up to, and including, 1.4. This is due to missing or incorrect nonce validation on the rdWappUpdateData() function. This makes it possible for unauthenticated attackers to update plugin settings via a forged request granted they can trick a site administrator into performing an action such as clicking on a link.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 81
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 81
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-59415",
+      "project_name": "frappe/learning",
+      "raw_description": "Frappe Learning is a learning system that helps users structure their content. In versions 2.34.1 and below, there is a security vulnerability in Frappe Learning where the system did not adequately sanitize the content uploaded in the profile bio. Malicious SVG files could be used to execute arbitrary scripts in the context of other users.",
+      "classification_ground_truth": {
+        "language": "JavaScript",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 10
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 10
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-59697",
+      "project_name": "entrust/nshield_5c_firmware",
+      "raw_description": "Entrust nShield Connect XC, nShield 5c, and nShield HSMi through 13.6.11, or 13.7, allow a physically proximate attacker to escalate privileges by editing the Legacy GRUB bootloader configuration to start a root shell upon boot of the host OS. This is called F06.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Sandbox escape / privilege-boundary escape",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 112
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 112
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-59743",
+      "project_name": "andsoft/e-tms",
+      "raw_description": "SQL injection vulnerability in AndSoft's e-TMS v25.03. This vulnerability could allow an attacker to retrieve, create, update, and delete databases by sending a POST request. The relationship between parameter and assigned identifier is a 'SessionID' cookie  in '/inc/connect/CONNECTION.ASP'.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 78
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 78
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-59753",
+      "project_name": "andsoft/e-tms",
+      "raw_description": "Cross-site scripting (XSS) vulnerability reflected in AndSoft's e-TMS v25.03. This vulnerability allows an attacker to execute JavaScript code in the victim's browser by sending them a malicious URL. The relationship between parameter and assigned identifier is 'l, demo, demo2, TNTLOGIN, UO and SuppConn' parameters in '/clt/LOGINFRM_BET.ASP'.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "URL Parameter",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 77
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 77
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-60803",
+      "project_name": "Antabot/White-Jotter",
+      "raw_description": "Antabot White-Jotter up to commit 9bcadc was discovered to contain an unauthenticated remote code execution (RCE) vulnerability via the component /api/aaa;/../register.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 80
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 80
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-6094",
+      "project_name": "qianfox/foxcms",
+      "raw_description": "A vulnerability, which was classified as critical, has been found in qianfox FoxCMS up to 1.2.5. This issue affects the function batchCope of the file app/admin/controller/Download.php. The manipulation of the argument ids leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 68
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 68
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-62117",
+      "project_name": "patchstack",
+      "raw_description": "Cross-Site Request Forgery (CSRF) vulnerability in Jayce53 EasyIndex easyindex allows Cross Site Request Forgery.This issue affects EasyIndex: from n/a through 1.1.1704.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Unknown",
+        "vulnerability_class": "CSRF (Cross-Site Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 107
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 107
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-63215",
+      "project_name": "sound4/impact_firmware",
+      "raw_description": "The Sound4 IMPACT web-based management interface is vulnerable to Remote Code Execution (RCE) via a malicious firmware update package. The update mechanism fails to validate the integrity of manual.sh, allowing an attacker to inject arbitrary commands by modifying this script and repackaging the firmware.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "IoT/smart devices",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "File upload",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 110
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 110
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-6339",
+      "project_name": "ponaravindb/hospital_management_system",
+      "raw_description": "A vulnerability was found in ponaravindb Hospital Management System 1.0. It has been rated as critical. Affected by this issue is some unknown functionality of the file /func3.php. The manipulation of the argument username1 leads to sql injection. The attack may be launched remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 51
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 51
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-67637",
+      "project_name": "jenkins/jenkins",
+      "raw_description": "Jenkins 2.540 and earlier, LTS 2.528.2 and earlier stores build authorization tokens unencrypted in job config.xml files on the Jenkins controller where they can be viewed by users with Item/Extended Read permission or access to the Jenkins controller file system.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Weak credential storage",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 65
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-68163",
+      "project_name": "jetbrains/teamcity",
+      "raw_description": "In JetBrains TeamCity before 2025.11 stored XSS was possible on agentpushInstall page",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 5
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 5
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-68599",
+      "project_name": "patchstack",
+      "raw_description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Embeds For YouTube Plugin Support YouTube Embed youtube-embed allows Stored XSS.This issue affects YouTube Embed: from n/a through <= 5.4.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 56
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 56
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-6993",
+      "project_name": "rustaurius/ultimate_wp_mail",
+      "raw_description": "The Ultimate WP Mail plugin for WordPress is vulnerable to Privilege Escalation due to improper authorization within the get_email_log_details() AJAX handler in versions 1.0.17 to 1.3.6. The handler reads the client-supplied post_id and retrieves the corresponding email log post content (including the password-reset link), relying only on the ‘edit_posts’ capability without restricting to administrators or validating ownership. This makes it possible for authenticated attackers, with Contributor-level access and above, to harvest an admin’s reset link and elevate their privileges to administrator.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Database read",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Cross-user/object access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 114
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 114
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-7099",
+      "project_name": "boyuncms_project/boyuncms",
+      "raw_description": "A vulnerability has been found in BoyunCMS up to 1.21 on PHP7 and classified as critical. Affected by this vulnerability is an unknown functionality of the file install/install2.php of the component Installation Handler. The manipulation of the argument db_host leads to deserialization. The attack can be launched remotely. The complexity of an attack is rather high. The exploitation appears to be difficult. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Other",
+        "vulnerability_class": "Other injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 52
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 52
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-7186",
+      "project_name": "fabian/chat_system",
+      "raw_description": "A vulnerability was found in code-projects Chat System 1.0. It has been rated as critical. This issue affects some unknown processing of the file /user/fetch_chat.php. The manipulation of the argument ID leads to sql injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Database/storage",
+        "vulnerability_class": "SQL Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 67
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 67
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-7843",
+      "project_name": "wordpress",
+      "raw_description": "The Auto Save Remote Images (Drafts) plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 1.0.9 via the fetch_images() function. This makes it possible for authenticated attackers, with Contributor-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "SSRF (Server-Side Request Forgery)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 7
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 7
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8093",
+      "project_name": "authenticator_login_project/authenticator_login",
+      "raw_description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal Authenticator Login allows Authentication Bypass.This issue affects Authenticator Login: from 0.0.0 before 2.1.8.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Authentication/Identity",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Application state/settings",
+        "vulnerability_class": "Other",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 71
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 71
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8259",
+      "project_name": "vaelsys/vaelsys",
+      "raw_description": "A vulnerability, which was classified as critical, was found in Vaelsys 4.1.0. This affects the function execute_DataObjectProc of the file /grid/vgrid_server.php. The manipulation of the argument xajaxargs leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "classification_ground_truth": {
+        "language": "PHP",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 27
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 27
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8405",
+      "project_name": "gitlab/gitlab",
+      "raw_description": "GitLab has remediated a security issue in GitLab CE/EE affecting all versions from 17.1 before 18.4.6, 18.5 before 18.5.4, and 18.6 before 18.6.2 that could have allowed an authenticated user to perform unauthorized actions on behalf of other users by injecting malicious HTML into vulnerability code flow displays.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Infrastructure/web server",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "User input",
+        "information_sink": "Rendered page output (HTML/DOM)",
+        "vulnerability_class": "XSS (Cross-Site Scripting)",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 43
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 43
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8515",
+      "project_name": "intelbras/incontrol_web",
+      "raw_description": "A weakness has been identified in Intelbras InControl 2.21.60.9. This vulnerability affects unknown code of the file /v1/operador/ of the component JSON Endpoint. Executing manipulation can lead to information disclosure. It is possible to launch the attack remotely. A high complexity level is associated with this attack. It is stated that the exploitability is difficult. The exploit has been made available to the public and could be exploited. Upgrading the affected component is advised.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Explicit data leak/exposure",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 106
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 106
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8525",
+      "project_name": "exrick/xboot",
+      "raw_description": "A vulnerability was found in Exrick xboot up to 3.3.4. It has been classified as problematic. This affects an unknown part of the component Spring Boot Admin/Spring Actuator. The manipulation leads to information disclosure. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Confidentiality",
+        "flow_type": "Explicit flow",
+        "information_source": "Environment/configuration",
+        "information_sink": "Network response/request",
+        "vulnerability_class": "Unauthorized read/access",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 4
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 4
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-8895",
+      "project_name": "plugins",
+      "raw_description": "The WP Webhooks plugin for WordPress is vulnerable to arbitrary file copy due to missing validation of user-supplied input in all versions up to, and including, 3.3.5. This makes it possible for unauthenticated attackers to copy arbitrary files on the affected site's server to arbitrary locations. This can be used to copy the contents of wp-config.php into a text file which can then be accessed in a browser to reveal database credentials.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "HTTP/network request input",
+        "information_sink": "File system/storage",
+        "vulnerability_class": "Path/file boundary violation",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 46
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 46
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-9188",
+      "project_name": "ni/dasylab",
+      "raw_description": "There is a deserialization of untrusted data vulnerability in Digilent DASYLab.  This vulnerability may result in arbitrary code execution.  Successful exploitation requires an attacker to get a user to open a specially crafted DSB file.  The vulnerability affects all versions of DASYLab.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "Other",
+        "security_violation": "Integrity",
+        "flow_type": "Explicit flow",
+        "information_source": "Other",
+        "information_sink": "Command execution/privileged API calls",
+        "vulnerability_class": "Other injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 92
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 92
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-9588",
+      "project_name": "ironmountain/envision",
+      "raw_description": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection') vulnerability in Iron Mountain Archiving Services Inc. EnVision allows Command Injection.This issue affects enVision: before 250563.",
+      "classification_ground_truth": {
+        "language": "Unknown",
+        "domain": "web_app",
+        "security_violation": "Integrity",
+        "flow_type": "Unclear",
+        "information_source": "Unknown",
+        "information_sink": "OS/command interpreter",
+        "vulnerability_class": "Command/Code Injection",
+        "ifc_relevant": "IFC"
+      },
+      "corrections": [],
+      "provenance": {
+        "reese": [
+          {
+            "source_id": "reese-74dd7460683e5f75",
+            "sheet": "Cases",
+            "row": 31
+          }
+        ],
+        "pi": [
+          {
+            "source_id": "pi-d4f04cbcc4c79d11",
+            "sheet": "Cases",
+            "row": 31
+          }
+        ]
+      }
+    }
+  ]
+}

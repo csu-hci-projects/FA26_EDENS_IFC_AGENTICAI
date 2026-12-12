@@ -1,0 +1,56 @@
+cve_id,field,reese,supplied_pi,project
+CVE-2011-10035,domain,OS/System Programming,Infrastructure/web server,Infrastructure/web server
+CVE-2011-10035,vulnerability_class,Other,Search path / insecure loading,Other
+CVE-2019-8900,flow_type,Explicit flow,Unclear,Unclear
+CVE-2019-8900,vulnerability_class,Sandbox escape / privilege-boundary escape,Other,Other
+CVE-2019-8900,ifc_relevant,IFC,NOT IFC,NOT IFC
+CVE-2024-10628,language,PHP,Unknown,PHP
+CVE-2024-13373,vulnerability_class,Cross-user/object access,Unauthorized write/modify/delete,Cross-user/object access
+CVE-2024-47055,information_sink,Application state/settings,Database/storage,Database/storage
+CVE-2024-47055,vulnerability_class,Incorrect permission / policy assignment,Unauthorized write/modify/delete,Unauthorized write/modify/delete
+CVE-2024-49825,information_sink,Unknown,Application state/settings,Application state/settings
+CVE-2024-55060,flow_type,Explicit flow,Unclear,Explicit flow
+CVE-2024-55060,information_source,URL Parameter,Unknown,URL Parameter
+CVE-2024-57777,flow_type,Explicit flow,Unclear,Explicit flow
+CVE-2024-57777,information_source,URL Parameter,Unknown,URL Parameter
+CVE-2025-10788,information_source,URL Parameter,HTTP/network request input,URL Parameter
+CVE-2025-13703,information_source,Unknown,Environment/configuration,Environment/configuration
+CVE-2025-15204,flow_type,Explicit flow,Unclear,Explicit flow
+CVE-2025-15204,information_source,HTTP/network request input,Unknown,HTTP/network request input
+CVE-2025-20267,domain,web_app,Authentication/Identity,Authentication/Identity
+CVE-2025-21296,information_sink,Unknown,Command execution/privileged API calls,Command execution/privileged API calls
+CVE-2025-21296,vulnerability_class,Unknown,Other,Other
+CVE-2025-22414,language,Unknown,Java,Java
+CVE-2025-22414,vulnerability_class,Incorrect permission / policy assignment,Sandbox escape / privilege-boundary escape,Sandbox escape / privilege-boundary escape
+CVE-2025-24400,information_source,Unknown,Environment/configuration,Environment/configuration
+CVE-2025-24400,information_sink,Unknown,Command execution/privileged API calls,Command execution/privileged API calls
+CVE-2025-25242,domain,web_app,Infrastructure/web server,Infrastructure/web server
+CVE-2025-25242,security_violation,Both,Integrity,Integrity
+CVE-2025-27018,language,Python,Unknown,Python
+CVE-2025-27461,security_violation,Unclear,Integrity,Integrity
+CVE-2025-27461,information_sink,Unknown,Application state/settings,Application state/settings
+CVE-2025-27461,vulnerability_class,Incorrect permission / policy assignment,Other,Other
+CVE-2025-29987,flow_type,Explicit flow,Unclear,Unclear
+CVE-2025-29987,information_source,Unknown,Environment/configuration,Environment/configuration
+CVE-2025-29987,vulnerability_class,Cross-user/object access,Incorrect permission / policy assignment,Incorrect permission / policy assignment
+CVE-2025-3347,language,Unknown,PHP,PHP
+CVE-2025-3347,domain,Infrastructure/web server,web_app,web_app
+CVE-2025-3347,security_violation,Unclear,Integrity,Integrity
+CVE-2025-3347,information_source,Unknown,HTTP/network request input,URL Parameter
+CVE-2025-3832,information_source,User input,HTTP/network request input,User input
+CVE-2025-49714,vulnerability_class,Unknown,Sandbox escape / privilege-boundary escape,Sandbox escape / privilege-boundary escape
+CVE-2025-51951,flow_type,Explicit flow,Unclear,Explicit flow
+CVE-2025-51951,information_source,User input,Unknown,User input
+CVE-2025-54078,information_source,URL Parameter,HTTP/network request input,URL Parameter
+CVE-2025-58159,language,PHP,Unknown,PHP
+CVE-2025-59415,language,Unknown,JavaScript,JavaScript
+CVE-2025-59415,information_source,User input,File upload,File upload
+CVE-2025-63215,information_sink,Command execution/privileged API calls,OS/command interpreter,OS/command interpreter
+CVE-2025-6993,information_source,HTTP/network request input,Database read,Database read
+CVE-2025-6993,information_sink,Application state/settings,Network response/request,Network response/request
+CVE-2025-7099,information_sink,Command execution/privileged API calls,Other,Other
+CVE-2025-8259,language,Unknown,PHP,PHP
+CVE-2025-8525,domain,Infrastructure/web server,web_app,web_app
+CVE-2025-8525,flow_type,Unclear,Explicit flow,Explicit flow
+CVE-2025-8525,information_source,Unknown,Environment/configuration,Environment/configuration
+CVE-2025-8525,vulnerability_class,Explicit data leak/exposure,Unauthorized read/access,Unauthorized read/access

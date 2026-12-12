@@ -1,0 +1,352 @@
+{
+  "schema_version": "2.0",
+  "reference": "R20 README and Codebook",
+  "categories": {
+    "security_violation": [
+      {
+        "code": "Confidentiality",
+        "description": "Protected information directly reaches an unauthorized recipient, storage location, or output. Code the violation that is directly described, not a later consequence."
+      },
+      {
+        "code": "Integrity",
+        "description": "Attacker-controlled or low-integrity input directly reaches trusted execution, data, state, a protected object, a protected action, or a browser context."
+      },
+      {
+        "code": "Both",
+        "description": "Both confidentiality and integrity violations are directly described as separate actions. Do not choose Both when one is only a later result of the other."
+      },
+      {
+        "code": "Unclear",
+        "description": "The direct security violation cannot be determined from the available information."
+      }
+    ],
+    "flow_type": [
+      {
+        "code": "Explicit flow",
+        "description": "Data or attacker-controlled input moves directly to a sink through a described route, request, field, file, upload, object, or data path. Time-based blind SQL injection belongs here. Choose an Implicit flow value when an observable result reveals the information, rather than a described route carrying it."
+      },
+      {
+        "code": "Implicit flow, timing",
+        "description": "A secret or hidden state changes execution time in a way an observer can measure."
+      },
+      {
+        "code": "Implicit flow, termination",
+        "description": "Whether a program stops, keeps running, crashes, or reports an error reveals a secret or hidden state. A crash or error alone is not enough. The available information must connect the observed behavior to the secret."
+      },
+      {
+        "code": "Implicit flow, resource",
+        "description": "A secret or hidden state changes measurable cache use, memory use, power consumption, or use of another resource."
+      },
+      {
+        "code": "Implicit flow, response discrepancy or enumeration",
+        "description": "Different responses reveal users, records, objects, or other hidden state."
+      },
+      {
+        "code": "Implicit flow, type unclear",
+        "description": "A secret affects a branch, response, error, termination, output, or other observable program behavior. The description or references do not say which of these carries the information."
+      },
+      {
+        "code": "Mixed",
+        "description": "More than one flow type is described, with no single main one."
+      },
+      {
+        "code": "Unclear",
+        "description": "There is not enough detail to tell whether data moves directly or is revealed through behavior controlled by a secret."
+      }
+    ],
+    "information_source": [
+      {
+        "code": "User input",
+        "description": "Sensitive or untrusted data comes from a named form field, profile field, settings screen, administrative field, or other user interface. If both the interface and request channel are described, choose the interface as the source and record the request channel as the secondary source in notes."
+      },
+      {
+        "code": "File upload",
+        "description": "The sensitive or untrusted data originates from an uploaded file or archive."
+      },
+      {
+        "code": "Environment/configuration",
+        "description": "The configuration item itself is the source, such as an environment variable, configuration file, feature flag, permission setting, or stored secret."
+      },
+      {
+        "code": "HTTP/network request input",
+        "description": "Data arrives through a request, but not in the URL itself. This includes a POST or request body, header, cookie, API or AJAX call, or a named endpoint reached over the network. Choose URL Parameter when the value is in a query string or URL path segment. A file path alone does not show a network request."
+      },
+      {
+        "code": "URL Parameter",
+        "description": "Data arrives in the URL itself, through a query string parameter or path segment, such as /edit-brand.php?bid=5 or a link sent to a victim. Choose this code only when the available information places the value in the URL. Use HTTP/network request input when the value arrives elsewhere in the request and is not shown in the URL."
+      },
+      {
+        "code": "External API",
+        "description": "The data originates from an external service, third-party API, webhook, OAuth provider, or integration."
+      },
+      {
+        "code": "Database read",
+        "description": "The protected data originates from a database query result or stored record."
+      },
+      {
+        "code": "IPC (inter-process communication)",
+        "description": "The data originates from another process, service, component, queue, or message bus."
+      },
+      {
+        "code": "Memory/process state",
+        "description": "The protected data originates from process memory, runtime state, session state, or application state."
+      },
+      {
+        "code": "Other",
+        "description": "The source is known but does not fit a listed source code. Name it briefly in notes."
+      },
+      {
+        "code": "Unknown",
+        "description": "The available information does not identify the source."
+      }
+    ],
+    "information_sink": [
+      {
+        "code": "Log (logs/telemetry/metrics/traces)",
+        "description": "Protected data becomes visible in a log, metric, trace, telemetry stream, debug output, or monitoring output."
+      },
+      {
+        "code": "Network response/request",
+        "description": "Protected data reaches an unauthorized network recipient, or untrusted data reaches a trusted network action or destination."
+      },
+      {
+        "code": "Rendered page output (HTML/DOM)",
+        "description": "Untrusted content reaches browser-rendered HTML, DOM, UI output, or page generation, or protected data becomes visible there."
+      },
+      {
+        "code": "Browser/client-side storage",
+        "description": "Data reaches localStorage, sessionStorage, cookies, browser cache, or another client-side storage location."
+      },
+      {
+        "code": "Error messages/stack traces",
+        "description": "Protected data becomes visible through error output, stack traces, exception text, or diagnostic messages."
+      },
+      {
+        "code": "Database/storage",
+        "description": "Untrusted data reaches an SQL interpreter, a direct database operation, a data record, or another persistent data store."
+      },
+      {
+        "code": "File system/storage",
+        "description": "Data reaches a file read, write, delete, traversal, upload, extraction, or filesystem placement operation."
+      },
+      {
+        "code": "IPC/message bus",
+        "description": "Data reaches a receiving process, component, service, queue, or message-bus endpoint across a trust boundary."
+      },
+      {
+        "code": "OS/command interpreter",
+        "description": "Attacker-controlled input reaches an operating-system shell, command processor, or OS command interpreter."
+      },
+      {
+        "code": "Command execution/privileged API calls",
+        "description": "Attacker-controlled input reaches code execution, a runtime interpreter, or a privileged API call not better coded as OS/command interpreter."
+      },
+      {
+        "code": "Application state/settings",
+        "description": "Untrusted input reaches a protected application setting, option, account state, session state, or authorization state. Use this code even when those values are stored in a database."
+      },
+      {
+        "code": "Other",
+        "description": "The sink is known but does not fit a listed sink code. Name it briefly in notes."
+      },
+      {
+        "code": "Unknown",
+        "description": "The available information does not identify the sink."
+      }
+    ],
+    "vulnerability_class": [
+      {
+        "code": "Explicit data leak/exposure",
+        "description": "Protected data is exposed through output, publication, configuration, or unintended visibility. Use Unauthorized read/access when an access-control failure is what permits a principal to retrieve the data. Use this code when no access-governing control is identified as having failed."
+      },
+      {
+        "code": "Unauthorized read/access",
+        "description": "An access-control failure permits a principal to retrieve, read, view, download, export, or otherwise access protected data. A named access-governing permission, role, authorization check, or field or object selection restriction that fails to prevent access is an access-control failure."
+      },
+      {
+        "code": "Unauthorized write/modify/delete",
+        "description": "An unauthorized actor directly creates, changes, overwrites, deletes, or performs a protected action."
+      },
+      {
+        "code": "XSS (Cross-Site Scripting)",
+        "description": "Attacker-controlled script, HTML, or code reaches a trusted browser or page context."
+      },
+      {
+        "code": "SQL Injection",
+        "description": "Attacker-controlled input reaches an SQL interpreter, query, or database command."
+      },
+      {
+        "code": "Command/Code Injection",
+        "description": "Attacker-controlled input reaches a shell, command interpreter, eval or code interpreter, or trusted execution context."
+      },
+      {
+        "code": "CSRF (Cross-Site Request Forgery)",
+        "description": "A forged request reaches a protected action or state change in a trusted user or administrator context."
+      },
+      {
+        "code": "SSRF (Server-Side Request Forgery)",
+        "description": "Attacker-controlled request data causes a server to send requests to internal, metadata, file, or other protected destinations."
+      },
+      {
+        "code": "Other injection",
+        "description": "Another named injection mechanism is present, such as argument, CSV, CRLF, XXE, deserialization, LDAP, or template injection."
+      },
+      {
+        "code": "Path/file boundary violation",
+        "description": "Attacker-controlled input crosses a file or path boundary, causing unauthorized read, write, delete, traversal, upload, extraction, or placement. Use this code when the available information names a file or path boundary crossing as the mechanism, even when the outcome is unauthorized read or write. Use Unauthorized read/access or Unauthorized write/modify/delete when no boundary-crossing mechanism is named."
+      },
+      {
+        "code": "Cross-user/object access",
+        "description": "An actor reaches another user's object, file, message, token, record, media, or protected resource. Use this code when the available information names reaching another actor's object as the mechanism, even when the outcome is unauthorized read or write. Use Unauthorized read/access or Unauthorized write/modify/delete when no such mechanism is named."
+      },
+      {
+        "code": "Side channel",
+        "description": "Protected information is revealed through timing, termination, resource use, cache behavior, response discrepancy, or another observable behavior."
+      },
+      {
+        "code": "Sandbox escape / privilege-boundary escape",
+        "description": "A sandboxed or lower-privileged context reaches a more trusted execution or privilege boundary."
+      },
+      {
+        "code": "Weak credential storage",
+        "description": "Passwords, tokens, hashes, or secrets are stored in a form that exposes or weakens them."
+      },
+      {
+        "code": "Cache/state poisoning",
+        "description": "Attacker-controlled input corrupts a cache, application state, or stored configuration used by later users or requests."
+      },
+      {
+        "code": "Search path / insecure loading",
+        "description": "A privileged process loads or executes an attacker-placed file through an uncontrolled search path or insecure loading order."
+      },
+      {
+        "code": "Incorrect permission / policy assignment",
+        "description": "An incorrect or overly broad permission, role, default policy, filesystem permission, or authorization label grants access that should be denied. Also use this code when the available information cannot distinguish that from a missing authorization check. A clearly missing check keeps its normal vulnerability class."
+      },
+      {
+        "code": "Other",
+        "description": "The mechanism is identified but does not fit a listed class. Name it briefly in notes."
+      },
+      {
+        "code": "Unknown",
+        "description": "The mechanism cannot be determined from the available information."
+      }
+    ],
+    "language": [
+      {
+        "code": "TypeScript",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies TypeScript."
+      },
+      {
+        "code": "JavaScript",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies JavaScript."
+      },
+      {
+        "code": "Rust",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Rust."
+      },
+      {
+        "code": "Python",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Python."
+      },
+      {
+        "code": "Java",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Java."
+      },
+      {
+        "code": "Go",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies Go."
+      },
+      {
+        "code": "C/C++",
+        "description": "Use only when a named vulnerable source file, including its extension, or a reference for that CVE identifies C or C++."
+      },
+      {
+        "code": "PHP",
+        "description": "Use only when a vulnerable .php file or a reference for that CVE identifies PHP."
+      },
+      {
+        "code": "Other",
+        "description": "A named vulnerable source file or a reference for that CVE identifies an implementation language not listed here. Name it briefly in notes."
+      },
+      {
+        "code": "Unknown",
+        "description": "The available information does not identify the vulnerable component's implementation language. Do not infer it from the product, platform, vendor, package ecosystem, or attack payload."
+      }
+    ],
+    "domain": [
+      {
+        "code": "web_app",
+        "description": "Affected software is a web application, website, CMS, web plugin, administrative panel, or web-based product."
+      },
+      {
+        "code": "Node.js service/package",
+        "description": "Affected software is a Node.js service, backend component, or npm package. Use web_app when the available information supports only a general web application."
+      },
+      {
+        "code": "Cross-platform desktop (Electron)",
+        "description": "Affected software is an Electron-based desktop application."
+      },
+      {
+        "code": "Mobile/React Native",
+        "description": "Affected software is a mobile application, mobile platform component, or React Native project."
+      },
+      {
+        "code": "OS/System Programming",
+        "description": "Affected software is a kernel module, operating-system component, driver, firmware subsystem, or low-level systems library."
+      },
+      {
+        "code": "Authentication/Identity",
+        "description": "Affected software is an authentication, identity, authorization, credential, or session-management product."
+      },
+      {
+        "code": "Infrastructure/web server",
+        "description": "Affected software is infrastructure tooling such as a web server, reverse proxy, container runtime, CI/CD system, or deployment platform."
+      },
+      {
+        "code": "Crypto/security library",
+        "description": "Affected software is a cryptographic or security library."
+      },
+      {
+        "code": "IoT/smart devices",
+        "description": "Affected software runs on an embedded device, router, appliance, industrial controller, or IoT platform."
+      },
+      {
+        "code": "Data Pipeline/ML Pipeline",
+        "description": "Affected software is a data-processing platform, data pipeline, machine-learning pipeline, or ML framework."
+      },
+      {
+        "code": "Developer tooling",
+        "description": "Affected software is a developer tool such as an IDE component, build system, package manager, or version-control client."
+      },
+      {
+        "code": "Browser/runtime",
+        "description": "Affected software is a browser, browser engine component, extension runtime, or browser-internal component."
+      },
+      {
+        "code": "Other",
+        "description": "The affected domain is known but does not fit a listed domain code. Name it briefly in notes."
+      },
+      {
+        "code": "Unknown",
+        "description": "The affected domain cannot be determined from the available information."
+      }
+    ],
+    "ifc_relevant": [
+      {
+        "code": "IFC",
+        "description": "The available information identifies an information source, a check that is missing or fails, and a sink reached as a result."
+      },
+      {
+        "code": "NOT IFC",
+        "description": "At least one of the three items is absent or cannot be identified from the available information."
+      }
+    ],
+    "notes": [
+      {
+        "code": "Free text",
+        "description": "Explain uncertainty, unusual choices, and why a case is NOT IFC. For details taken from a reference, include the link and what it confirms. Put secondary values first, using these labels:\nsecondary_information_source = <a value from the information_source list>\nsecondary_information_sink = <a value from the information_sink list>\nOnly add a secondary value when the description or references identify it."
+      }
+    ]
+  }
+}
