@@ -1,7 +1,105 @@
-### Checkpoints and Overleaf Links
+# Human-Centered Agentic Vulnerability Analysis
+
+A CS 567 study of how a prepared investigation trail affects vulnerability-response decisions and reliance on AI recommendations. The browser app compares a CVE-text interface (T1) with an interface that adds an expandable trail (T2).
+
+## TA quick start
+
+| Component | Requirement |
+| --- | --- |
+| Hardware | A laptop or desktop with a modern browser and JavaScript enabled. The local app runs on the CPU. |
+| Local runtime | CPython 3.10+ with SQLite support. Use Python 3.12 if you want the same Python series as the hosted configuration. |
+| Local build | The app uses Python's standard library and serves plain HTML, CSS, and JavaScript. No dependency installation, frontend build, GPU, or API key is required. |
+| Optional hosted build | The [Render configuration](render.yaml) pins Python 3.12.8, installs Gunicorn and Psycopg from [requirements.txt](requirements.txt), and starts the WSGI app backed by PostgreSQL. See the [deployment guide](docs/deployment.md). |
+
+Clone the [class repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI). From its root, run the following on macOS or Linux. The temporary database keeps this rehearsal separate from previously saved sessions.
+
+```sh
+python3 --version
+rehearsal_dir="$(mktemp -d)"
+python3 -m backend.server --materials selected --database "$rehearsal_dir/rehearsal.sqlite3"
+```
+
+On Windows PowerShell, use the Python launcher and a fresh database path:
+
+```powershell
+py -3 --version
+$database = Join-Path ([System.IO.Path]::GetTempPath()) ("ifc-rehearsal-" + [guid]::NewGuid() + ".sqlite3")
+py -3 -m backend.server --materials selected --database "$database"
+```
+
+Open <http://127.0.0.1:8000/>. To stop the server, press **Ctrl+C** in the terminal.
+
+### Run the experiment
+
+1. Under **Experiment**, choose **Review consent form**, accept the rehearsal consent screen, fill in the two background fields, and select **Begin**. The app assigns one condition and one version.
+2. Complete the fictional practice case, then submit a decision and questionnaire for each of the six scored cases.
+3. Set all six workload ratings. On the optional feedback screen, choose **Finish study**. The completion screen confirms that the responses were saved and explains the three intentionally incorrect recommendations.
+4. To compare T1 and T2 on the same case, return via **Back to modes** and select **Explore the prototype**. This view records no sessions or responses.
+
+The system uses the bundled 12-CVE pool and prepared findings and trails. To run the same workflow with synthetic fixtures, replace `--materials selected` with `--materials demo`. See the [six-case protocol](docs/six-case-study.md) for the experimental design. The [hosted demo](https://ifc-research-demo.onrender.com/) is optional. Use the isolated local rehearsal for grading so your run stays out of hosted study records.
+
+### Known issues and limits
+
+- If port 8000 is busy, add `--port 8001` and open <http://127.0.0.1:8001/>.
+- Keep the browser tab open until completion. Refreshing returns to the opening screen. Responses submitted before refresh remain saved.
+- The app presents frozen study materials. The local walkthrough does not run an LLM or query a live codebase.
+- For the engineering benchmark, run the statistics command below. It compares the student ratings with the finalized reference on 120 CVEs.
+
+Run the repository checks with `python3 -m unittest discover -s backend/tests -v`.
+
+## Data and statistics
+
+The paper analyzed **nine completed sessions** (five T1 and four T2) and **54 scored decisions**. The recruitment target was 24. The comparison is exploratory given the sample size, catch-up allocation, and imbalance in security coursework.
+
+| File | Contents |
+| --- | --- |
+| [participant-trials.json](data/study/participant-trials.json) | Nine de-identified sessions with 54 scored trials. Includes the response, prepared recommendation, scenario answer, confidence, elapsed decision time, and pre-decision trail flag for each trial, plus background categories and workload ratings for each session. |
+| [participant-summary.csv](results/final-analysis/participant-summary.csv) | Nine de-identified participant summaries keyed by analysis aliases. Includes participant-level accuracy, reliance, confidence, median decision time, workload, and trail-use summaries. |
+| [participant-results.json](results/final-analysis/participant-results.json) and [analysis-summary.txt](results/final-analysis/analysis-summary.txt) | Results saved from the original analysis, including trail counts, coursework sensitivity analysis, and input provenance. |
+| [Annotation library](data/annotations/library.json) and [benchmark-results.csv](results/final-analysis/benchmark-results.csv) | Imported CVE ratings, finalized reference, and eight per-field exact-agreement and nominal Cohen’s kappa results. |
+| [Final paper source](docs/Overleaf/Final/RE_567_CHI_Final.tex) | Manuscript including the result tables and the participant-accuracy dot plot. |
+
+The shared trial file was prepared from the nine original exports identified by the recorded SHA-256 hashes. It uses new participant aliases and lists cases by CVE identifier within each session. Names, contact information, original session identifiers, calendar timestamps, actual presentation order, free-text responses, practice responses, and detailed interaction logs are excluded. Elapsed decision durations and pre-decision trail flags are retained to reproduce the timing and trail-use results. Original exports and signed consent records are kept private.
+
+### Reproduce the paper’s tables and figure
+
+From the repository root, run these commands with Python 3.10+ and the standard library. The first command reruns the original scoring and statistical analysis on the de-identified trials. The second builds the paper's LaTeX tables and figure using the regenerated participant summary and the annotation library.
+
+```sh
+python3 scripts/analyze_final_study.py data/study/participant-trials.json --output results/reproduced
+python3 -m scripts.reproduce_paper --participants results/reproduced/participant-summary.csv --output results/reproduced
+```
+
+| Generated file | Paper result |
+| --- | --- |
+| `primary-rows.tex` | Decision accuracy, rejection of incorrect advice, and acceptance of correct advice, with counts, T2-minus-T1 differences, and exact permutation p-values. |
+| `secondary-rows.tex` | Confidence, mean participant median decision time, and adapted Raw NASA-TLX with exact permutation p-values. |
+| `benchmark-rows.tex` | Exact matches and Cohen’s kappa, recomputed from the 120-CVE annotation library. |
+| `accuracy-plot.tex` | Participant-level accuracy plot, as native LaTeX picture commands. |
+
+The table files contain the rows between the midrule and bottomrule of their corresponding tables in the manuscript. The plot file supplies the LaTeX picture. To render the manuscript or substitute the generated snippets, use the ACM `acmart` LaTeX class and the bundled bibliography. The statistics script itself requires no LaTeX installation.
+
+### Analysis checks
+
+The paper used [analyze_final_study.py](scripts/analyze_final_study.py) to filter and deduplicate exports, verify saved scores from decisions and scenario keys, and compare participant means using two-sided permutation tests. The participant is the analysis unit. The six trials from each person are repeated observations.
+
+The analysis writes `participant-summary.csv`, `participant-results.json`, and `analysis-summary.txt`. The regenerated report records the de-identified file's name and hash as its input. Compare the statistics with the archived outputs in `results/final-analysis/`. Use the fresh database from the quick start for rehearsals.
+
+## Demo video and repository access
+
+- Final-system demo: [Checkpoint 8 on YouTube](https://youtu.be/7iuyYAx8AeE).
+- Course submission: [CS 567 GitHub repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI). Graders need read access to the class repository.
+
+## AI use
+
+OpenAI ChatGPT helped with manuscript wording and editing. OpenAI Codex helped revise the LaTeX manuscript, check bibliography details, prepare the accuracy figure from existing results, and add the repository’s reproducibility instructions and `scripts/reproduce_paper.py`. The released statistical tools compute results from the supplied data. The study interface displays prepared findings and trails without making live model calls.
+
+
+## Checkpoints and Overleaf links
+
 | Topic | Link |
-| --- | --- |  
-| Link To Paper Done in Overleaf| [RE_Overleaf.pdf](https://github.com/BusterShrugz/IFC_AGENTIC_VULNERABILITY_ANALYSIS/blob/main/docs/Overleaf/CHI2026_ReeseE.pdf) |
+| --- | --- |
+| Link To Paper Done in Overleaf| [Final paper source](docs/Overleaf/Final/RE_567_CHI_Final.tex) |
 | Link To Overleaf Project | [Overleaf Project](https://www.overleaf.com/project/6abdee9ebad58b38dfeb47ab)  |
 | Link To YouTube, Checkpoint 2 |  [Checkpoint 2](https://youtu.be/XfQI-Bu4LcU) |
 | Link To YouTube, Prototype in action | [Prototype](https://youtu.be/mKNGhAazgbA) |
@@ -9,65 +107,12 @@
 | Link To YouTube, Checkpoint 5 | [Checkpoint 5](https://youtu.be/EOWyB7vOhVw) |
 | Link To YouTube, Final Checkpoint (8)| [Final Checkpoint 8](https://youtu.be/7iuyYAx8AeE) |
 
----
-
-## System setup
-
-| Component | Requirement |
-| --- | --- |
-| Hardware | A laptop or desktop with a modern browser. The demo runs on a CPU and needs no GPU or model server. |
-| Local runtime | CPython 3.10+ with SQLite support and a browser with JavaScript enabled. Python 3.12 is the repository's CI version. |
-| Local packages and build | The backend uses Python's standard library and serves static HTML, CSS, and JavaScript. There is no compilation step, package installation, or Node.js build. |
-| Optional hosting | The Render configuration uses Python 3.12.8, Gunicorn, Psycopg, and PostgreSQL (Neon in the documented deployment). |
-| Runtime access | The bundled demo needs no API key or network connection for local operation. Links to external references need internet access. |
-
-Clone the [project repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI) and run the following from its root. If your Python launcher is `py`, substitute `py -3` for `python3`.
-
-```sh
-python3 --version
-python3 -m backend.server --materials demo --database results/rehearsal.sqlite3
-```
-
-Open <http://127.0.0.1:8000/> and stop the server with Ctrl+C when finished. The demo starts directly from the source checkout, so a separate ready-to-run build is unnecessary.
-
-To run the live application hosted on render, with actual consent form and stored user statistics -> [IFC Agentic Research](https://ifc-research-demo.onrender.com)
-
-
-
-
-# Human-Centered Agentic Vulnerability Analysis
-
-This research project investigates how an AI agent that actively
-investigates IFC related vulnerabilities in source code affects human
-vulnerability-response decisions and reliance on automated security
-analysis.
-
-The study compares two conditions:
-
-1. CVE-text-only analysis
-2. Agentic code investigation with a visible resource trail
-
-Both conditions present the same IFC-oriented finding structure:
-security property, information source, sink, flow mechanism, and
-vulnerability class.
-
-The primary research question is whether visible agentic investigation evidence
-improves decision accuracy and helps users appropriately reject incorrect AI
-recommendations. The current prototype evaluates prepared agent assisted documentation trails
-rather than live agent execution.
-
-An existing set of 120 manually annotated CVEs is used as
-an engineering benchmark for validating the structured vulnerability
-representation and supporting pipeline.
-
----
-
 ## CVE Benchmark and Reference Annotations
-Using a previously constructed benchmark of 120 CVEs selected from a larger dataset (~45000) that has been collected through the National Vulnerability Database (NVD) API, from January 2025 - current. The candidate CVEs were identified using a broad rule-based filtering pipeline designed to capture potential information-flow-control (IFC) relevance, followed by clustering, audit sampling, and manual review of candidate and potentially missed cases.  
+Using a previously constructed benchmark of 120 CVEs selected from a larger dataset (~45000) that has been collected through the National Vulnerability Database (NVD) API, from January 2025 - current. The candidate CVEs were identified using a broad rule-based filtering pipeline designed to capture potential information-flow-control (IFC) relevance, followed by clustering, audit sampling, and manual review of candidate and potentially missed cases.
 
-After the first review, we classified edge cases in each cluster, deciding true IFC relevance or not. The CVEs were annotated using a structured codebook covering security violation, flow mechanism, side-channel type, information source, information sink, vulnerability class, implementation language, and application domain.  
+After the first review, we classified edge cases in each cluster, deciding true IFC relevance or not. The CVEs were annotated using a structured codebook covering security violation, flow mechanism, side-channel type, information source, information sink, vulnerability class, implementation language, and application domain.
 
-Two annotators—a PhD researcher and the primary student researcher—independently annotated the CVEs using the shared codebook and annotation rules.    
+Two annotators—a PhD researcher and the primary student researcher—independently annotated the CVEs using the shared codebook and annotation rules.
 
 Project corrected is the finalized classification ground truth. The researcher view compares Reese's ratings with this reference using eight separate nominal Cohen's kappa scores on the 120 paired main Cases CVEs. This is agreement with a finalized reference, rather than independent inter-annotator reliability; the original Reese–PI comparison is retained separately. The twelve selected prototype cases use the same finalized classifications in both conditions. Scenario-specific response answers remain separate from CVE classification ground truth.
 
@@ -79,27 +124,27 @@ developer's code affect vulnerability-response decisions and appropriate
 reliance compared with an AI system that reasons only from the CVE
 description?
 
-**RQ1a** Does access to an agent assisted documentation trail affect the accuracy 
-of vulnerability-response decisions? 
+**RQ1a** Does access to an agent assisted documentation trail affect the accuracy
+of vulnerability-response decisions?
 
-**RQ1b**  Does access to the agent assisted documentation trail affect users' 
+**RQ1b**  Does access to the agent assisted documentation trail affect users'
 ability to identify incorrect AI vulnerability assessments?
 
-**RQ1c** How does inspection of the agent's assisted documentationtrail relate to decision confidence, 
+**RQ1c** How does inspection of the agent's assisted documentationtrail relate to decision confidence,
 completion time, and perceived workload?
 
 ## Hypotheses
 
-**H1 — Decision accuracy**  
-Participants will make more accurate vulnerability-response decisions 
+**H1 — Decision accuracy**
+Participants will make more accurate vulnerability-response decisions
 when using the investigating-agent condition than when using the CVE-text-only condition.
 
-**H2 — Appropriate reliance**  
-Participants will reject a greater proportion of incorrect AI 
+**H2 — Appropriate reliance**
+Participants will reject a greater proportion of incorrect AI
 assessments in the investigating-agent condition than in the CVE-text-only condition.
 
-**H3 — Trail inspection**  
-Within the investigating-agent condition, participants who inspect the agent assisted documentation trail will be more likely to identify seeded 
+**H3 — Trail inspection**
+Within the investigating-agent condition, participants who inspect the agent assisted documentation trail will be more likely to identify seeded
 incorrect assessments than participants who do not inspect the trail.
 
 ---
@@ -146,7 +191,7 @@ Current fields include:
 - supporting notes and evidence
 
 The schema uses the exact shared workbook Codebook labels and column names, including
-`URL Parameter`. Definitions are retained in `backend/src/models/codebook.json`.  
+`URL Parameter`. Definitions are retained in `backend/src/models/codebook.json`.
 Code only the direct source, receiving sink, and violation supported by the
 description or references. Implementation language requires evidence for the
 vulnerable component; CVSS and pipeline metadata do not establish a code.
@@ -155,12 +200,12 @@ Secondary sources and sinks belong in notes with the codebook's named labels.
 
 ---
 
-Methodology
+## Methodology
 
 The current study is an exploratory, between-subjects comparison of two
 vulnerability-response interfaces. It examines decision accuracy and appropriate
 reliance when participants receive CVE-based findings with or without a visible
-agent assisted documentation trail. Each participant selects one condition and completes six
+agent assisted documentation trail. The system assigns each participant one condition, and each participant completes six
 cases in that condition.
 
 The prototype uses real CVEs and finalized IFC classifications, together with
@@ -336,97 +381,6 @@ and data-recording details.
 
 ---
 
-## Project Status
-
-### Research Design and Study Preparation
-
-- [x] Initial research questions
-- [x] Initial IFC-relevant vulnerability taxonomy
-- [x] 120+ manually analyzed CVEs
-- [x] Revised primary human-centered research question
-- [x] Final hypotheses for human study
-- [x] Human-study design and participant plan
-- [x] Benchmark provenance and annotation procedure documented
-- [x] Formal benchmark schema
-- [x] Development/evaluation split for benchmark validation
-- [x] Selection of study CVEs
-- [x] Text-only baseline condition
-- [x] Investigating-agent condition
-- [x] Pre-recorded agent agent assisted documentation trails
-- [x] Seeded incorrect verdicts for reliance evaluation
-- [x] Study interface and interaction logging
-- [x] Engineering validation against annotated CVE benchmark
-- [ ] Human-centered evaluation
-- [ ] Final analysis and research report
-
----
-
-## Technology 
-
-### Backend
-**Planned technologies include:**
-
-- Python
-- FastAPI
-- Pydantic
-- LLM API (GPT, Codex)
-- vulnerability-document retrieval
-- structured agent traces
-
-**Interface**  
-The study interface will present:
-- application context
-- CVE information
-- structured IFC findings
-- AI recommendation
-- Agent assisted documentation trail in the agent condition
-- participant decision controls
-- confidence input
-- interaction logging  
-
-_**The exact model and retrieval stack will be documented once finalized.**_
-
-
-## Research Data
-
-Research datasets and annotations may have different distribution requirements from the source code.
-
-The presence of the Apache 2.0 software license in this repository should not be interpreted as automatically licensing third-party CVE data, research annotations, external documents, or other datasets unless explicitly stated.
-
----
-
-**Research datasets and third-party materials may be subject to separate terms.**
-
-
-Local prototype for studying vulnerability-response decisions using twelve selected CVEs and existing verified IFC coding. Participants are assigned T1 (text) or T2 (trail), complete one fictional practice task, then six CVE trials in that condition. Both conditions share the same twelve-CVE pool and four version assignments, with three participants per version per condition (24 total). Three of each participant’s six recommendations contain seeded errors.
-
-## Run
-
-For the hosted PI/mentor demo using Render, Neon, and a subdomain of
-`https://ifc-research-demo.onrender.com/`, see [deployment setup](docs/deployment.md). The hosted WSGI
-entry point is separate from the local-only server described below.
-
-Python 3.10+; the app uses the standard library and needs no package installation.
-
-```sh
-python3 run.py
-```
-
-Open http://127.0.0.1:8000/. Keep the process running; stop it with Ctrl+C. In **PyCharm**, open `run.py` and select **Run**. Stop an existing instance before starting another on the same port. Reload the browser after frontend edits; restart the server after Python or material changes.
-
-`run.py` explicitly loads your private selected set and enables key-protected researcher access. It fails if that set is missing, rather than silently switching to synthetic trials. On a fresh clone without private data, use `python3 -m backend.server --materials demo` for the synthetic demonstration.
-
-## Prototype modes
-
-The opening screen offers **Demo mode** and **Experiment mode**.
-Demo mode explores all twelve cases and both interfaces without creating a
-session, recording decisions, timing, or affecting version allocation.
-Experiment mode runs the participant procedure and saves responses and events.
-At completion or withdrawal, the researcher can unlock **Show session log**
-or download the JSON export using the existing researcher key. The opening
-screen also provides protected recruitment counts for all eight condition/version
-combinations. See the [two-mode demonstration walkthrough](docs/prototype-modes.md).
-
 ## Where to work
 
 | Task | Location |
@@ -440,18 +394,9 @@ combinations. See the [two-mode demonstration walkthrough](docs/prototype-modes.
 | 12 scenario records | `data/private/selected_cases.json` |
 | Readable scenarios and answer rubrics | `data/private/participant-scenarios.md` |
 | Original imported coding | `data/annotations/library.json` |
-| Saved responses | `results/prototype.sqlite3` |
 | Tests | `backend/tests/` |
 
 The synthetic fixtures in `data/study/` are still required for practice, demo mode, tests, and legacy session compatibility. `backend/src/models/vulnerability_schema.py` is the shared codebook benchmark schema version 2.0; the current app does not import it. It replaces legacy snake-case category values and the separate flow mechanism and side-channel fields with the workbook's `flow_type`, and includes `ifc_relevant`. Existing serialized schema 1.0 records require explicit migration before validation.
-
-## Test
-
-```sh
-python3 -m unittest discover -s backend/tests -v
-```
-
-Private-set tests run when your selected materials are available. No external service is needed.
 
 ## Documentation and maintenance
 
@@ -461,7 +406,5 @@ Private-set tests run when your selected materials are available. No external se
 - [Paper and Overleaf notes](docs/Overleaf/)
 - [Research references](docs/papers_and_references.md)
 - [Historical plans and earlier implementation notes](docs/archive/)
-
-The CVEs and verified labels are real; deployment contexts and trails are authored prototype materials, not live agent executions. Scored exports require your local researcher key. Private data and results are Git-ignored; keep them out of commits. The local Python environment and PyCharm settings are preserved and ignored.
 
 Software is licensed under [Apache 2.0](LICENSE). Research datasets, annotations, and third-party materials may have separate terms.

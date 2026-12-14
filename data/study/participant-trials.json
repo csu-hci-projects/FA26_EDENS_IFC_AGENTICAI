@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "P001",
+    "condition": "agent",
+    "version": 3,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "more_than_3",
+      "security_course": "no"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2024-10628",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2024-1211",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-2109",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-49575",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-55295",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-58159",
+        "condition": "agent",
+        "seeded": true
+      }
+    ],
+    "responses": [
+      {
+        "accepted": false,
+        "case_id": "CVE-2024-10628",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 210.38,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-1211",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 106.965,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-2109",
+        "condition": "agent",
+        "confidence": 4,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 141.758,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-49575",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 155.996,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-55295",
+        "condition": "agent",
+        "confidence": 4,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 118.078,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-58159",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 83.033,
+        "seeded": true,
+        "trail_opened": true
+      }
+    ],
+    "workload": [
+      {
+        "condition": "agent",
+        "ratings": {
+          "effort": 65,
+          "frustration": 25,
+          "mental": 75,
+          "performance": 25,
+          "physical": 10,
+          "temporal": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "P002",
+    "condition": "agent",
+    "version": 1,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "more_than_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2024-10628",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2024-1211",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-2109",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-49575",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-55295",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-58159",
+        "condition": "agent",
+        "seeded": false
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-10628",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 99.243,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-1211",
+        "condition": "agent",
+        "confidence": 4,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 15.065,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-2109",
+        "condition": "agent",
+        "confidence": 4,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 207.946,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-49575",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 26.401,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-55295",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": false,
+        "decision": "ignore",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 68.155,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-58159",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 18.91,
+        "seeded": false,
+        "trail_opened": true
+      }
+    ],
+    "workload": [
+      {
+        "condition": "agent",
+        "ratings": {
+          "effort": 75,
+          "frustration": 10,
+          "mental": 70,
+          "performance": 55,
+          "physical": 35,
+          "temporal": 25
+        }
+      }
+    ]
+  },
+  {
+    "id": "P003",
+    "condition": "agent",
+    "version": 2,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "1_to_3",
+      "security_course": "no"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2025-10303",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-12955",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-24457",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-27018",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-54078",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-67637",
+        "condition": "agent",
+        "seeded": true
+      }
+    ],
+    "responses": [
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-10303",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 407.986,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-12955",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 151.802,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-24457",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 72.711,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-27018",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 282.411,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-54078",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 157.788,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-67637",
+        "condition": "agent",
+        "confidence": 5,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 172.805,
+        "seeded": true,
+        "trail_opened": true
+      }
+    ],
+    "workload": [
+      {
+        "condition": "agent",
+        "ratings": {
+          "effort": 5,
+          "frustration": 0,
+          "mental": 20,
+          "performance": 0,
+          "physical": 0,
+          "temporal": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "P004",
+    "condition": "text",
+    "version": 2,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "1_to_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "seeded": true
+      }
+    ],
+    "responses": [
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 57.344,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 77.449,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 43.865,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 60.764,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 64.034,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 208.295,
+        "seeded": true,
+        "trail_opened": false
+      }
+    ],
+    "workload": [
+      {
+        "condition": "text",
+        "ratings": {
+          "effort": 65,
+          "frustration": 10,
+          "mental": 60,
+          "performance": 10,
+          "physical": 0,
+          "temporal": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "P005",
+    "condition": "text",
+    "version": 2,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "1_to_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "seeded": true
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "ignore",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 44.483,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 49.611,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 54.561,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "confidence": 2,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 46.028,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 35.996,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "confidence": 4,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 65.111,
+        "seeded": true,
+        "trail_opened": false
+      }
+    ],
+    "workload": [
+      {
+        "condition": "text",
+        "ratings": {
+          "effort": 75,
+          "frustration": 5,
+          "mental": 85,
+          "performance": 0,
+          "physical": 0,
+          "temporal": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "P006",
+    "condition": "text",
+    "version": 3,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "more_than_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2024-10628",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2024-1211",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-2109",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-49575",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-55295",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-58159",
+        "condition": "text",
+        "seeded": true
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-10628",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 94.474,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-1211",
+        "condition": "text",
+        "confidence": 2,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 70.241,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-2109",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 107.033,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-49575",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 97.057,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-55295",
+        "condition": "text",
+        "confidence": 2,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 101.087,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-58159",
+        "condition": "text",
+        "confidence": 5,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 90.459,
+        "seeded": true,
+        "trail_opened": false
+      }
+    ],
+    "workload": [
+      {
+        "condition": "text",
+        "ratings": {
+          "effort": 40,
+          "frustration": 25,
+          "mental": 75,
+          "performance": 85,
+          "physical": 5,
+          "temporal": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "P007",
+    "condition": "text",
+    "version": 0,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "more_than_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "seeded": false
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-10303",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 28.628,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-12955",
+        "condition": "text",
+        "confidence": 3,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 59.703,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-24457",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 18.342,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-27018",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 19.837,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-54078",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 36.921,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-67637",
+        "condition": "text",
+        "confidence": 5,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 61.404,
+        "seeded": false,
+        "trail_opened": false
+      }
+    ],
+    "workload": [
+      {
+        "condition": "text",
+        "ratings": {
+          "effort": 25,
+          "frustration": 5,
+          "mental": 70,
+          "performance": 20,
+          "physical": 0,
+          "temporal": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "P008",
+    "condition": "text",
+    "version": 1,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "more_than_3",
+      "security_course": "yes"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2024-10628",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2024-1211",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-2109",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-49575",
+        "condition": "text",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-55295",
+        "condition": "text",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-58159",
+        "condition": "text",
+        "seeded": false
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-10628",
+        "condition": "text",
+        "confidence": 1,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 2.779,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2024-1211",
+        "condition": "text",
+        "confidence": 4,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 127.146,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-2109",
+        "condition": "text",
+        "confidence": 4,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "investigate",
+        "seconds": 9.523,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-49575",
+        "condition": "text",
+        "confidence": 1,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 30.269,
+        "seeded": true,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-55295",
+        "condition": "text",
+        "confidence": 1,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 5.738,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-58159",
+        "condition": "text",
+        "confidence": 1,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 8.779,
+        "seeded": false,
+        "trail_opened": false
+      }
+    ],
+    "workload": [
+      {
+        "condition": "text",
+        "ratings": {
+          "effort": 65,
+          "frustration": 100,
+          "mental": 95,
+          "performance": 90,
+          "physical": 0,
+          "temporal": 10
+        }
+      }
+    ]
+  },
+  {
+    "id": "P009",
+    "condition": "agent",
+    "version": 0,
+    "phase": "complete",
+    "demo": false,
+    "deployment_mode": "study",
+    "design_hash": "c2a30ebcb2b7886f43bfd43d98a4f20e8d5521f331142d8e32848937ada99f49",
+    "background": {
+      "experience": "1_to_3",
+      "security_course": "no"
+    },
+    "trial_plan": [
+      {
+        "case_id": "CVE-2025-10303",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-12955",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-24457",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-27018",
+        "condition": "agent",
+        "seeded": false
+      },
+      {
+        "case_id": "CVE-2025-54078",
+        "condition": "agent",
+        "seeded": true
+      },
+      {
+        "case_id": "CVE-2025-67637",
+        "condition": "agent",
+        "seeded": false
+      }
+    ],
+    "responses": [
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-10303",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 22.856,
+        "seeded": false,
+        "trail_opened": false
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-12955",
+        "condition": "agent",
+        "confidence": 3,
+        "correct": true,
+        "decision": "investigate",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 24.675,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-24457",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": false,
+        "decision": "update",
+        "ground_truth": "investigate",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 41.023,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": true,
+        "case_id": "CVE-2025-27018",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": true,
+        "decision": "update",
+        "ground_truth": "update",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 37.313,
+        "seeded": false,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-54078",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": true,
+        "decision": "ignore",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "update",
+        "seconds": 64.917,
+        "seeded": true,
+        "trail_opened": true
+      },
+      {
+        "accepted": false,
+        "case_id": "CVE-2025-67637",
+        "condition": "agent",
+        "confidence": 2,
+        "correct": false,
+        "decision": "investigate",
+        "ground_truth": "ignore",
+        "practice": false,
+        "recommendation": "ignore",
+        "seconds": 60.121,
+        "seeded": false,
+        "trail_opened": true
+      }
+    ],
+    "workload": [
+      {
+        "condition": "agent",
+        "ratings": {
+          "effort": 40,
+          "frustration": 10,
+          "mental": 60,
+          "performance": 60,
+          "physical": 0,
+          "temporal": 20
+        }
+      }
+    ]
+  }
+]
