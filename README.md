@@ -11,6 +11,30 @@
 
 ---
 
+## System setup
+
+| Component | Requirement |
+| --- | --- |
+| Hardware | A laptop or desktop with a modern browser. The demo runs on a CPU and needs no GPU or model server. |
+| Local runtime | CPython 3.10+ with SQLite support and a browser with JavaScript enabled. Python 3.12 is the repository's CI version. |
+| Local packages and build | The backend uses Python's standard library and serves static HTML, CSS, and JavaScript. There is no compilation step, package installation, or Node.js build. |
+| Optional hosting | The Render configuration uses Python 3.12.8, Gunicorn, Psycopg, and PostgreSQL (Neon in the documented deployment). |
+| Runtime access | The bundled demo needs no API key or network connection for local operation. Links to external references need internet access. |
+
+Clone the [project repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI) and run the following from its root. If your Python launcher is `py`, substitute `py -3` for `python3`.
+
+```sh
+python3 --version
+python3 -m backend.server --materials demo --database results/rehearsal.sqlite3
+```
+
+Open <http://127.0.0.1:8000/> and stop the server with Ctrl+C when finished. The demo starts directly from the source checkout, so a separate ready-to-run build is unnecessary.
+
+To run the live application hosted on render, with actual consent form and stored user statistics -> [IFC Agentic Research](https://ifc-research-demo.onrender.com)
+
+
+
+
 # Human-Centered Agentic Vulnerability Analysis
 
 This research project investigates how an AI agent that actively
