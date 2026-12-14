@@ -88,7 +88,7 @@ The analysis writes `participant-summary.csv`, `participant-results.json`, and `
 ## Demo video and repository access
 
 - Final-system demo: [Checkpoint 8 on YouTube](https://youtu.be/7iuyYAx8AeE).
-- Course submission: [CS 567 GitHub repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI). Graders need read access to the class repository.
+- Course submission: [CS 567 GitHub repository](https://github.com/csu-hci-projects/FA26_EDENS_IFC_AGENTICAI). 
 
 ## AI use
 
