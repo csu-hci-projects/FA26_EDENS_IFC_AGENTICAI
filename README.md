@@ -379,7 +379,7 @@ Local prototype for studying vulnerability-response decisions using twelve selec
 ## Run
 
 For the hosted PI/mentor demo using Render, Neon, and a subdomain of
-`reeseedens.dev`, see [deployment setup](docs/deployment.md). The hosted WSGI
+`https://ifc-research-demo.onrender.com/`, see [deployment setup](docs/deployment.md). The hosted WSGI
 entry point is separate from the local-only server described below.
 
 Python 3.10+; the app uses the standard library and needs no package installation.
