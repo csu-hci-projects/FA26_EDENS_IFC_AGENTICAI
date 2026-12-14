@@ -57,7 +57,7 @@ The paper analyzed **nine completed sessions** (five T1 and four T2) and **54 sc
 | [participant-summary.csv](results/final-analysis/participant-summary.csv) | Nine de-identified participant summaries keyed by analysis aliases. Includes participant-level accuracy, reliance, confidence, median decision time, workload, and trail-use summaries. |
 | [participant-results.json](results/final-analysis/participant-results.json) and [analysis-summary.txt](results/final-analysis/analysis-summary.txt) | Results saved from the original analysis, including trail counts, coursework sensitivity analysis, and input provenance. |
 | [Annotation library](data/annotations/library.json) and [benchmark-results.csv](results/final-analysis/benchmark-results.csv) | Imported CVE ratings, finalized reference, and eight per-field exact-agreement and nominal Cohen’s kappa results. |
-| [Final paper source](docs/Overleaf/Final%20Paper/RE_567_CHI_Final.tex) | Manuscript including the result tables and the participant-accuracy dot plot. |
+| [EDENS_IFC_AGENTICAI-paper.pdf](docs/Overleaf/EDENS_IFC_AGENTICAI-paper.pdf) | Manuscript including the result tables and the participant-accuracy dot plot. |
 
 The shared trial file was prepared from the nine original exports identified by the recorded SHA-256 hashes. It uses new participant aliases and lists cases by CVE identifier within each session. Names, contact information, original session identifiers, calendar timestamps, actual presentation order, free-text responses, practice responses, and detailed interaction logs are excluded. Elapsed decision durations and pre-decision trail flags are retained to reproduce the timing and trail-use results. Original exports and signed consent records are kept private.
 
@@ -77,7 +77,7 @@ python3 -m scripts.reproduce_paper --participants results/reproduced/participant
 | `benchmark-rows.tex` | Exact matches and Cohen’s kappa, recomputed from the 120-CVE annotation library. |
 | `accuracy-plot.tex` | Participant-level accuracy plot, as native LaTeX picture commands. |
 
-The table files contain the rows between the midrule and bottomrule of their corresponding tables in the manuscript. The plot file supplies the LaTeX picture. To render the manuscript or substitute the generated snippets, use the ACM `acmart` LaTeX class and the bundled bibliography. The statistics script itself requires no LaTeX installation.
+The table files contain the rows between the midrule and bottomrule of their corresponding tables in the manuscript. The plot file supplies the LaTeX picture. The linked Overleaf project contains the LaTeX source. The statistics scripts require no LaTeX installation.
 
 ### Analysis checks
 
@@ -99,7 +99,7 @@ OpenAI ChatGPT helped with manuscript wording and editing. OpenAI Codex helped r
 
 | Topic | Link |
 | --- | --- |
-| Link To Paper Done in Overleaf| [Final paper source](docs/Overleaf/Final%20Paper/RE_567_CHI_Final.tex) |
+| Final submission PDF | [EDENS_IFC_AGENTICAI-paper.pdf](docs/Overleaf/EDENS_IFC_AGENTICAI-paper.pdf) |
 | Link To Overleaf Project | [Overleaf Project](https://www.overleaf.com/project/6abdee9ebad58b38dfeb47ab)  |
 | Link To YouTube, Checkpoint 2 |  [Checkpoint 2](https://youtu.be/XfQI-Bu4LcU) |
 | Link To YouTube, Prototype in action | [Prototype](https://youtu.be/mKNGhAazgbA) |
