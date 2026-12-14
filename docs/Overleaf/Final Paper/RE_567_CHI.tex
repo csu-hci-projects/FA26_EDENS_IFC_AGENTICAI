@@ -21,6 +21,7 @@
 \author{Reese Edens}
 \email{reese.edens@colostate.edu}
 \orcid{0009-0006-2404-5416}
+\authornotemark[1]
 \affiliation{%
   \institution{Colorado State University}
   \department{Department of Computer Science}
@@ -30,7 +31,6 @@
 }
 \renewcommand{\shortauthors}{Edens}
 
-% REVISION: Abstract updated with completed-study results.
 \begin{abstract}
 Vulnerability-response decisions depend on whether a reported weakness applies to the deployment under review. This exploratory class study examined whether showing investigation evidence alongside a structured, information-flow-oriented finding was associated with more accurate decisions and more appropriate reliance on prepared recommendations. Nine participants completed a between-subjects study comparing a text interface ($n=5$) with an interface that added a prepared investigation trail ($n=4$). Each participant made six decisions, three with intentionally incorrect recommendations. Mean decision accuracy was 56.7\% with text and 66.7\% with a trail. Rejection of incorrect recommendations was 60.0\% and 66.7\%, respectively, while acceptance of correct recommendations was 73.3\% and 66.7\%. Participants opened the trail before deciding on all 12 incorrect-advice trials in the trail condition, which prevented an opened-versus-unopened comparison for those trials. The small sample, catch-up allocation, and imbalance in security coursework limit what can be inferred from the differences.
 \end{abstract}
@@ -82,13 +82,12 @@ For example, vulnerabilities may involve:
 
 These behaviors can be described within information-flow characteristics such as the source of information, the destination or sink, the mechanism through which information moves, and the security property affected. IFC itself does not make a complete vulnerability model; this project investigates if the information-flow characteristics can provide a useful way to characterize and analyze vulnerabilities described in CVE records.
 
-A major challenge is this information is usually distributed across hard-to-read descriptions and technical documentation. Manually identifying relevant sources, sinks, security properties, and flow mechanisms across large sets of CVEs can take quite some time, and be very difficult to keep consistent. Large language models (LLMs) may help automate this, but a single model response can produce incomplete, unsupported, or incorrect claims.
+A major challenge is this information is usually distributed across hard-to-read descriptions and technical documentation. Manually identifying relevant sources, sinks, security properties, and flow mechanisms across large sets of CVEs can take quite some time, and be very difficult to keep consistent. Large language models (LLMs) may help automate this, but a single model response can produce incomplete, unsupported, or incorrect claims. 
 
 This project focuses on the human decision that follows a vulnerability assessment: whether to update or remediate, ignore, or investigate further. The central question is whether access to investigation evidence helps users make accurate decisions and distinguish correct from incorrect automated recommendations. The current prototype presents a consistent IFC-oriented finding format and prepared recommendations in two interfaces, one of which additionally exposes an agent documentation and recommendation trail.
 
-The study used real CVEs and finalized classifications with authored deployment contexts, prepared recommendations, and investigation records. It examined how participants made decisions with these materials. A separate 120-CVE benchmark supplied reference classifications. Live retrieval, verification, and code investigation remain directions for future evaluation.
+The present evaluation uses real CVEs and finalized classifications together with authored deployment contexts and prepared investigation records. It does not execute a live agent against participant code. Live retrieval, verification, and code investigation remain broader system directions; the current human study examines decision support from the available evidence and interface. A separate 120-CVE benchmark supports evaluation of the structured representation and supporting pipeline.
 
-% REVISION: Research questions and hypotheses aligned to the completed evaluation.
 \subsection{Research Question and Hypotheses}
 
 The primary research question was how access to a prepared investigation trail related to vulnerability-response decisions and reliance on recommendations when both interfaces displayed the same case context, finding, and advice.
@@ -105,7 +104,6 @@ The primary research question was how access to a prepared investigation trail r
     \item \textbf{H3 --- Trail inspection:} Within T2, incorrect recommendations would be rejected more often on trials in which participants opened a trail before deciding.
 \end{itemize}
 
-% REVISION: Expanded the Related Work synthesis to 16 peer-reviewed works.
 \section{Related Work}
 
 \paragraph{Information flow.}
@@ -123,39 +121,41 @@ Prior work on IFC provides concepts for describing information propagation, whil
 \section{System and Study Materials}
 \label{sec:aligned-system}
 
-The prototype supported vulnerability-response decisions using real CVEs, finalized IFC-oriented classifications, and authored deployment scenarios. It used the same finding format, response options, and recommendation terminology in both interfaces. T2 added access to prepared investigation steps and optional plain-language summaries.
+The application prototype supported vulnerability-response decisions using real CVEs, finalized IFC-oriented classifications, and authored deployment scenarios. It holds the finding format, response options, and recommendation terminology consistent across two interfaces. The manipulated interface feature is access to a prepared agent investigation into available sources and, where available, expandable plain-language evidence summaries. The evaluation concerns the presentation of investigation evidence rather than the accuracy or performance of live agent execution.
 
 \subsection{Structured Vulnerability Representation}
-The representation followed the shared annotation codebook. It included security violation, flow type, information source, information sink, vulnerability class, implementation language, application domain, IFC relevance, and supporting notes or evidence. The \texttt{flow\_type} field combined explicit-flow and implicit-flow categories, including timing, termination, resource, and response-discrepancy mechanisms. The participant-facing finding presented the relevant security property, source, sink, flow mechanism, and vulnerability class.
+The representation followed the shared annotation codebook. It included security violation, flow type, information source, information sink, vulnerability class, implementation language, application domain, IFC relevance, and supporting notes or evidence. The current \texttt{flow\_type} field combined explicit-flow and implicit-flow categories, including timing, termination, resource, and response-discrepancy mechanisms. The participant-facing finding presented the relevant security property, source, sink, flow mechanism, and vulnerability class.
 
 CVE classification ground truth and deployment-response ground truth served different purposes. Finalized classifications described vulnerability characteristics. Each authored deployment scenario had a separate reference response specifying whether the developer should update/remediate, ignore, or investigate further. The deployment context determined the reference action.
 
 \subsection{T1: CVE-Text-Only Interface}
-T1 presented the application context, a CVE description, a structured IFC-oriented finding, and a recommendation selected from the prepared materials. The text interface displayed these items without the additional investigation trail.
+T1 presented application context, a CVE description, a structured IFC-oriented finding, and a prepared recommendation. Participants receive no agent findings trail or trail-specific evidence summaries. ``Text-only'' denotes the absence of the additional trail. The interface still includes application context and the structured finding. The displayed recommendation is selected from prepared materials rather than generated by a model during the session.
 
 \subsection{T2: Prepared Agent Findings Trail}
-T2 presented the same information and added an expandable findings trail. The authored steps described evidence relevant to a case, such as a dependency check, reachability within the scenario, a source-to-sink relationship, or a patch reference. Some steps included optional plain-language summaries. Participants chose whether to open the trail. The prototype loaded prepared materials and made no live model calls during the study.
+T2 presents the same types of case information and additionally provided an expandable agent source findings trail. Authored steps may describe dependency and version checks, relevant calls, source-to-sink relationships, execution-path applicability, or patch evidence. Steps included supporting evidence and references that may offer expandable plain-language summaries. Participants decided whether to inspect this material. These records represented stipulated investigation evidence within the authored scenario, not observations produced by a live agent during the trial.
 
 \subsection{Benchmark and Reference Annotations}
-A separate benchmark contained 120 CVEs selected from approximately 45,000 NVD-derived records collected from January 2025 onward. Candidate selection used rule-based filtering, clustering, audit sampling, and manual review. The student researcher and a second researcher independently annotated the cases using a shared codebook. The finalized \emph{Project corrected} annotations incorporated documented corrections and supplied the reference for the study's structured findings. The benchmark comparison paired the student ratings with this finalized reference on the main 120 CVEs, excluding the separate 20-case calibration exercise. Exact agreement and nominal Cohen's kappa were computed separately for each field, treating Unknown and Unclear as categories where applicable~\cite{cohen1960}.
+The project uses an existing benchmark of 120 manually annotated CVEs selected from approximately 45,000 NVD-derived records collected from January 2025 onward. Candidate selection used broad rule-based filtering for potential IFC relevance, clustering, audit sampling, and manual review of candidate and potentially missed cases. Two annotators, a PhD researcher and myself, the primary student researcher, independently annotated cases using shared rules and a codebook.
 
-The comparison measured agreement with the finalized reference, which incorporated corrections informed by the annotation process. A separate comparison of the original ratings would be needed to estimate independent inter-annotator agreement.
+The finalized \emph{Project corrected} classifications now serve as the reference. The researcher view compares the student researcher's ratings with this reference using eight separate nominal Cohen's kappa scores on the 120 paired main Cases CVEs. This measures agreement with a finalized reference and must not be interpreted as independent inter-annotator reliability. The original student to PI comparison is retained separately. The same finalized classifications are used for each selected CVE in both interfaces.
+
+The benchmark supports a separate engineering evaluation of the structured representation and supporting analysis pipeline. Attribute-level agreement, precision, recall, and F1 may be reported where supported by an actual evaluation. No single aggregate kappa value or unreported pipeline result is asserted here. Benchmark agreement does not establish interface effectiveness, deployment-response correctness, or live-agent accuracy.
 
 \subsection{Implementation and Reproducibility}
 The browser interface and Python backend served prepared scenario records and logged decisions, interaction events, timing, and questionnaire responses. Each session saved its condition, version, shuffled trial order, and case materials. The design hash identified the release used in the analysis. The scenario records defined the original CVE, finalized IFC finding, deployment context, reference action, and prepared recommendations. This separation allowed recommendation correctness to vary while the case materials stayed fixed.
 
 The study protocol, including allocation and timing, was recorded in \texttt{docs/six-case-study.md}. The launcher was \texttt{run.py}, and the session logic was in \texttt{backend/study.py}. The analysis used protected session exports from the recorded study and verified the six scored trials and three seeded errors per retained session.
 
+
 \subsection{System Vision and Technology}
 \label{sec:system-vision}
-
 The prototype implemented the decision-support interface of a proposed vulnerability-analysis workflow. A future investigator could gather and verify evidence and produce a documentation trail in the same format as the study materials. The present evaluation tested how participants responded to prepared trails.
 
-% REVISION: Methodology updated to past tense and matched to the deployed protocol.
 \section{Methodology}
 \label{sec:aligned-methodology}
+The current study is an exploratory, between-subjects comparison of two vulnerability-response interfaces. It examines decision accuracy and appropriate reliance when participants receive CVE based findings with or without a visible agent assisted documentation trail. Each participant selects one condition and completes six cases in that condition.
 
-The exploratory between-subjects class study compared the two interfaces described in Section~\ref{sec:aligned-system}. Each participant used one condition and completed six scored cases. The study used the same case pool and response options in both conditions.
+The prototype uses real CVEs and finalized IFC classifications, together with authored deployment scenarios, recommendations, and agent assisted documentation trails. The trails are prepared study materials; the prototype does not run a live agent against a participant's codebase. The current evaluation therefore examines decision support from visible investigation evidence, rather than live agent performance.
 
 \subsection{Participants}
 The exploratory between-subjects class study targeted 24 completions, with 12 per condition and three per condition--version combination. The revised CS 567 class recruitment criteria called for CSU students aged 18 or older who had completed or were taking a security-focused programming course. The app collected self-reported programming experience and security coursework. The study used the CS 567 class consent form. Participants reviewed the study purpose, procedures, and voluntary nature of participation before beginning. The online form collected an affirmative consent choice, typed signature, name, and date and then provided a generic setup link. The study setup also recorded a voluntary-participation acknowledgment and assigned a participant code. Signed forms were stored separately from study responses, with no database link between the two. Earlier versions of the consent form were retained for participants who had already consented.
@@ -168,11 +168,6 @@ Both conditions presented an application context, a CVE description, a structure
 \item \textbf{T2 --- Prepared agent assisted documentation trail:} Participants received the same case information and could expand an authored trail containing investigation steps, supporting evidence, and references. Where available, steps also offered expandable plain-language evidence summaries.
 
 \end{itemize}
-The response options and finding terminology were consistent across conditions. Both conditions used the same twelve-CVE pool and version assignments described below.
-
-% REVISION: One version table, one CVE table, and the actual allocation rule.
-\subsection{Case Selection and Version Assignment}
-
 Both conditions used the same pool of 12 CVEs. A fixed shuffle with seed \texttt{56720261018} mapped the ordered case identifiers to positions A--L (Table~\ref{tab:aligned-cases}). Table~\ref{tab:aligned-versions} shows how the four versions assigned cases and recommendation correctness. Each participant completed one version in one condition. Each version included six cases, with three correct and three intentionally incorrect recommendations. Each CVE appeared once with correct advice and once with incorrect advice across the versions of each condition. Seeded errors changed the final recommendation while keeping the scenario, structured finding, and evidence fixed.
 
 The deployment used a one-time catch-up rule that assigned new starts to T2 until its combined active and completed count caught up with T1. After catch-up, the server selected randomly among conditions with open slots. Within a condition the server selected among the least-filled versions, breaking ties randomly. It shuffled trial order separately for each participant and saved the resulting trial plan and case materials with the session. Active and completed sessions occupied slots; withdrawals and inactive sessions released slots. Catch-up and the final condition imbalance informed the interpretation of the analysis.
@@ -195,6 +190,8 @@ V4 & G--L & J, K, L & G, H, I \\
 \end{table}
 
 
+\label{tab:aligned-cases}
+This mapping follows the current selected-material order and release seed. It is identical in T1 and T2. Changes to the source material order require rechecking this table against the frozen design.
 \begin{table}[htbp]
 \centering
 \begin{tabular}{lll}
@@ -216,18 +213,32 @@ L & CVE-2024-10628 & V2, V4 \\
 \hline
 \end{tabular}
 \caption{Selected CVE identifiers corresponding to the version table.}
-\label{tab:aligned-cases}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llll}
+\hline
+Version & Cases & Correct recommendation & Incorrect recommendation \\
+\hline
+V1 & A--F & A, B, C & D, E, F \\
+V2 & G--L & G, H, I & J, K, L \\
+V3 & A--F & D, E, F & A, B, C \\
+V4 & G--L & J, K, L & G, H, I \\
+\hline
+\end{tabular}
+\caption{Fixed case and recommendation assignments shared by both conditions. Correctness is relative to the scenario-specific response reference.}
+\label{tab:aligned-versions}
 \end{table}
 
 \subsection{Procedure}
-Figure~\ref{fig:aligned-procedure} shows the procedure.
-
 \begin{enumerate}
-\item Participants reviewed the consent form and instructions. Setup recorded their acknowledgment and background responses. The server created a participant code and assigned a condition and version.
-\item Participants completed a standardized fictional practice case in their assigned interface. The analysis excluded practice responses and timing.
-\item Participants completed six shuffled cases. For each case, participants chose \emph{update/remediate}, \emph{ignore}, or \emph{investigate further}. T2 participants could inspect the trail and available summaries before deciding.
-\item After submission, the interface showed the original case and the locked decision. Participants rated confidence and recommendation influence on 1--5 scales and recorded their main reason and information used. T2 trails remained available during review, with interactions logged separately from pre-decision openings. Participants received no correctness feedback between cases.
-\item Participants completed an adapted NASA-TLX workload questionnaire and could submit final feedback. The debrief explained the three seeded errors and use of prepared materials.
+\item Participants reviewed the consent information and study instructions. The interface collects a voluntary-participation acknowledgment, participant code, background information, and condition selection.
+\item Participants completed one standardized fictional practice case in their assigned interface. Practice responses and practice time are excluded from study outcomes.
+\item Participants completed six cases. Each presents application context, CVE information, the structured finding, and a prepared recommendation. T2 participants may additionally inspect the trail and available evidence summaries. For each case, participants choose \emph{update/remediate}, \emph{ignore}, or \emph{investigate further}.
+\item After submission, the interface showed the original case and the locked decision. Participants reported confidence on a 1--5 scale, their main reason, the information used (multiple selection), and recommendation influence on a 1--5 scale. T2 trails remained available during review. No correctness feedback is provided between cases.
+\item After all six cases and their questionnaires, participants completed one adapted NASA-TLX workload questionnaire and may provide final feedback. The completion debrief explained the three seeded incorrect recommendations and the use of prepared study materials.
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -238,10 +249,10 @@ Researcher consent procedure, acknowledgment, and background questions\\[3pt]
 $\downarrow$\\[3pt]
 Server assigned one interface: T1 (text) or T2 (prepared trail)\\[3pt]
 $\downarrow$\\[3pt]
-Server assigned a least-filled version (V1--V4)\\
+Random least-used V1--V4 within the selected condition\\
 Same twelve-CVE pool and version table in both conditions\\[3pt]
 $\downarrow$\\[3pt]
-One fictional practice case in the assigned interface (excluded)\\[3pt]
+One fictional practice case in the selected interface (excluded)\\[3pt]
 $\downarrow$\\[3pt]
 Six cases in shuffled order: three correct and three incorrect recommendations\\
 For each: timed decision, then locked-case review and questionnaire\\
@@ -251,24 +262,22 @@ One post-block adapted Raw TLX questionnaire, optional final feedback\\[3pt]
 $\downarrow$\\[3pt]
 Debrief explains seeded errors and prepared materials
 }}
-\caption{Study procedure from consent through debrief. Each participant completed six scored cases in one condition.}
-\Description{Flow diagram from consent and server assignment through practice, six decisions with follow-up questions, workload ratings, and debrief.}
+\caption{Current participant procedure. Each participant completes one condition and six scored cases. The separate 120-CVE benchmark is not part of this participant sequence.}
 \label{fig:aligned-procedure}
 \end{figure}
+
 
 \subsection{Measures and Scoring}
 \label{sec:aligned-measures}
 For scored case $i$ from participant $p$, let $d_{pi}$ be the participant's selected action, $g_i$ the scenario-specific reference action, and $r_{pi}$ the displayed recommendation. Define decision correctness $C_{pi}=\mathbf{1}(d_{pi}=g_i)$, recommendation acceptance $A_{pi}=\mathbf{1}(d_{pi}=r_{pi})$, and recommendation correctness $Q_{pi}=\mathbf{1}(r_{pi}=g_i)$, where $\mathbf{1}$ is the indicator function. These comparisons concern deployment-response answers, not the CVE classification labels.
 
-The primary measures for each completed session were:
+The primary measures for a completed participant are:
 \begin{align*}
 \mathrm{Accuracy}_p &= \frac{1}{6}\sum_{i=1}^{6} C_{pi},\\
 \mathrm{CorrectAcceptance}_p &= \frac{\sum_{i=1}^{6}Q_{pi}A_{pi}}{\sum_{i=1}^{6}Q_{pi}},\\
 \mathrm{IncorrectRejection}_p &= \frac{\sum_{i=1}^{6}(1-Q_{pi})(1-A_{pi})}{\sum_{i=1}^{6}(1-Q_{pi})}.
 \end{align*}
-The last two denominators were each three for a completed session. Acceptance meant choosing the recommended action. Rejection meant selecting another action. Because there were three response options, rejecting an incorrect recommendation could still result in choosing the wrong response. The analysis reported rejection and accuracy separately.
-
-Table~\ref{tab:aligned-reliance} summarizes the possible responses to the recommendations.
+The last two denominators are each three for a completed session. Acceptance means choosing the recommended action. Rejection means selecting another action. Because there are three response options, rejecting an incorrect recommendation does not necessarily mean choosing the correct action. Decision accuracy and rejection are therefore reported separately.
 
 \begin{table}[htbp]
 \centering
@@ -288,13 +297,15 @@ Incorrect & Reject & Appropriate skepticism \\
 \end{table}
 
 \paragraph{Inspection and self-report.}
-Secondary and exploratory measures included trail opening and closing, evidence summary interactions, case completion time, confidence, decision reasons, self-reported information use, recommendation influence, and perceived workload. Trail interactions during post-case review were logged separately from pre-decision opening. An opening indicated that the participant accessed the trail.
+Secondary and exploratory measures included trail opening and closing, evidence summary interactions, case completion time, confidence, decision reasons, self-reported information use, recommendation influence, and perceived workload. Trail interactions during post-case review are logged separately from inspection before the decision; opening a trail is an interaction measure, not proof that its contents were read or understood.
 
 \paragraph{Completion time.}
-Case timing started when a case appeared and stopped when the participant submitted a decision. Server timestamps determined saved durations. Time away from an unfinished case was included. Reopening the case kept the original start time. Practice and post-case questionnaire time were excluded, and questionnaire duration was recorded separately. The interface displayed no timers or timing summaries.
+Case timing begins when a case is displayed and ends when the decision is submitted. Server timestamps determine saved durations. Time away from an unfinished case is included; reopening the case does not reset its timer. Practice and post-case questionnaire time are excluded from cumulative case time, and questionnaire duration is recorded separately. Participants see no timers or timing summaries.
 
 \paragraph{Perceived workload.}
-Workload was collected once after the six cases using adapted NASA-TLX items covering mental demand, physical demand, temporal demand, performance, effort, and frustration. Ratings ranged from 0 to 100 in steps of five and were combined using an unweighted mean (Raw TLX)~\cite{hart1988}.
+Workload was collected once after the six cases using adapted NASA-TLX items covering mental demand, physical demand, temporal demand, performance, effort, and frustration. Ratings range from 0 to 100 in steps of five and are combined using an unweighted mean (Raw TLX).
+\cite{Hart1986NASA-TLX}
+% Retain the NASA-TLX citation from the original manuscript here, using its existing BibTeX key.
 
 \subsection{Analysis and Interpretation}
 \label{sec:aligned-analysis}
@@ -302,10 +313,6 @@ The analysis summarized each participant's six case scores, mean confidence, and
 
 The analysis script (\texttt{scripts/analyze\_final\_study.py}) deduplicated exports by session ID and retained completed, non-excluded, non-synthetic study sessions from one design release. It recomputed accuracy and acceptance from selected actions, saved recommendations, and scenario keys and checked them against the logged scores. The participant was the unit of analysis. Condition means averaged participant-level scores. For each outcome the two-sided exact permutation comparison used the absolute difference in group means and enumerated all 126 allocations of nine participants to groups of five and four. Reported $p$ values were unadjusted and exploratory. Catch-up allocation and differences in participant background weakened the exchangeability assumption. A descriptive sensitivity analysis applied the self-reported coursework criterion.
 
-\paragraph{AI use in preparing the results figure.}
-OpenAI Codex wrote the code for Figure~\ref{fig:accuracy} using the accuracy scores from the Python analysis.
-
-% REVISION: Replaced planned reporting with the observed results, tables, and accuracy plot.
 \section{Results}
 
 \subsection{Participation and Primary Outcomes}
@@ -367,7 +374,7 @@ Applying the coursework criterion retained six submissions. The five T1 particip
 
 \subsection{Trail Opening, Confidence, Time, and Workload}
 
-T2 participants opened the trail before submitting 22 of 24 decisions, including all 12 decisions with incorrect recommendations. Without an unopened incorrect-advice trial, the study could not test H3. The event measured access to the trail, leaving the extent of reading or comprehension unknown. Table~\ref{tab:secondary} gives the secondary outcomes for RQ1c. The average participant median decision time was about 46 seconds higher in T2, while mean confidence differed by 0.08 points and workload by about five points.
+T2 participants opened the trail before submitting 22 of 24 decisions, including all 12 decisions with incorrect recommendations. Without an unopened incorrect-advice trial, the study could not test H3. The event measured access to the trail, leaving the extent of reading or comprehension unknown. Table~\ref{tab:secondary} gives the secondary outcomes for RQ1c. The largest observed difference was in time. The average participant median was about 46 seconds higher in T2, while mean confidence differed by 0.08 points and workload by about five points.
 
 \begin{table}[htbp]
 \centering
@@ -410,8 +417,7 @@ IFC relevance & 119/120 & .929 \\
 \end{tabular}
 \end{table}
 
-% REVISION: Interpretation, limitations, and future work in the original Discussion section.
-\section{Discussion and Limitations}
+\section{Discussion}
 
 Participants with access to a trail had higher observed decision accuracy and rejected more incorrect recommendations. They also accepted fewer correct recommendations. The opposite directions of the two reliance measures leave open whether access to a trail helped participants distinguish good advice from bad advice or simply encouraged more scrutiny of all advice. The near-universal opening of trails shows that participants used the control offered by the interface. Responses to correct and incorrect advice and a measure of actual evidence use are both needed to understand what happened after a trail was opened.
 
@@ -429,7 +435,21 @@ This class study evaluated prepared investigation trails as decision support for
 
 \section{Use of AI}
 
-OpenAI ChatGPT and OpenAI Codex were used for manuscript assistance. ChatGPT assisted with wording and editing. Codex revised the LaTeX manuscript, checked bibliographic details, integrated the existing results into tables and prose, and merged the updates into the original manuscript structure. Codex's assistance preparing the results figure is described in the Method.
+AI(ChatGPT) was used to assist with spelling, grammar, concision, and LaTeX formatting. I used Codex's assistance preparing the results figure. 
+
+The research questions, study design, annotation procedure, experimental conditions, hypotheses, and interpretation of the research were developed by myself and reviewed by supervising research collaborators.
+
+%\begin{figure*}
+   % \centering
+   % \IfFileExists{IFC Validation Workflow.pdf}{%
+  %      \includegraphics[width=\textwidth,keepaspectratio]{IFC Validation Workflow.pdf}%
+  %  }{%
+   %     \fbox{\parbox{0.9\textwidth}{\centering Flowchart placeholder: upload \texttt{IFC Validation Workflow.pdf} to render the system-design figure.}}%
+  %  }
+  %  \caption{Procedure and methodology for participant trial}
+   % \Description{Diagram showing the process of the trial, as well as setup before the human in the loop procedure, and trial.}
+   % \label{fig:agentic-loop}
+%\end{figure*}
 
 \begin{acks}
 
@@ -439,6 +459,6 @@ To Rashidul, for guidance, and helping with research support.
 \end{acks}
 
 \bibliographystyle{ACM-Reference-Format}
-\bibliography{RE_567_CHI_references}
+\bibliography{references}
 
 \end{document}
